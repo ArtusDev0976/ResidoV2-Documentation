@@ -34,6 +34,11 @@ Les anciens guides de comptabilité et de mouvements sont conservés comme réf�
 Le workflow `.github/workflows/documentation.yml` reconstruit, vérifie et déploie
 uniquement le dossier `docs/` à chaque push sur `main`.
 
+La publication depuis le poste nécessite PowerShell, Python, Git et GitHub CLI.
+Node.js est facultatif sur le poste : s'il est présent, le script vérifie aussi
+les interactions localement. Ces tests restent obligatoires sur GitHub, où Node.js
+est installé automatiquement avant le déploiement.
+
 Pour la première publication, depuis ce répertoire avec GitHub CLI connecté
 (le droit `workflow` permet de publier le déploiement automatique) :
 

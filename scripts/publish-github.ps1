@@ -12,8 +12,13 @@ python scripts/verify-documentation.py
 if ($LASTEXITCODE -ne 0) { throw 'Validation des guides en echec' }
 node scripts/verify-documentation-behavior.cjs
 if ($LASTEXITCODE -ne 0) { throw 'Validation des interactions en echec' }
+# Windows PowerShell converts redirected native stderr into error records.
+# A missing repository is expected here during the first publication.
+$ErrorActionPreference = 'Continue'
 gh repo view $repository --json nameWithOwner 2>$null
-if ($LASTEXITCODE -ne 0) {
+$repositoryExists = $LASTEXITCODE -eq 0
+$ErrorActionPreference = 'Stop'
+if (-not $repositoryExists) {
     gh repo create $repository --public --description 'Guides HTML de Resido : administrateur, comptable, proprietaire et utilisateur'
     if ($LASTEXITCODE -ne 0) { throw 'Creation du depot impossible' }
 }
@@ -23,8 +28,11 @@ if (-not (Test-Path -LiteralPath '.git')) {
     git init -b main
     if ($LASTEXITCODE -ne 0) { throw 'Initialisation Git impossible' }
 }
+$ErrorActionPreference = 'Continue'
 $existingRemote = git remote get-url origin 2>$null
-if ($LASTEXITCODE -ne 0) { git remote add origin $remote }
+$hasOrigin = $LASTEXITCODE -eq 0
+$ErrorActionPreference = 'Stop'
+if (-not $hasOrigin) { git remote add origin $remote }
 elseif ($existingRemote -ne $remote) { throw "Depot origin inattendu : $existingRemote" }
 if ($LASTEXITCODE -ne 0) { throw 'Configuration origin impossible' }
 git add -- README.md .gitignore .github Resido.Documentation.csproj docs scripts
@@ -34,10 +42,13 @@ if ($LASTEXITCODE -eq 1) {
     git commit -m 'Publier les guides HTML de Resido et leur generation'
     if ($LASTEXITCODE -ne 0) { throw 'Commit impossible' }
 }
-git push -u origin main
+git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin main
 if ($LASTEXITCODE -ne 0) { throw 'Publication Git impossible' }
+$ErrorActionPreference = 'Continue'
 $pages = gh api "repos/$repository/pages" --jq .build_type 2>$null
-if ($LASTEXITCODE -eq 0) {
+$pagesExists = $LASTEXITCODE -eq 0
+$ErrorActionPreference = 'Stop'
+if ($pagesExists) {
     gh api "repos/$repository/pages" --method PUT -f build_type=workflow --silent
 } else {
     gh api "repos/$repository/pages" --method POST -f build_type=workflow --silent

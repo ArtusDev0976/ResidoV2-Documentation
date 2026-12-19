@@ -5,7 +5,7 @@ Set-Location (Split-Path -Parent $PSScriptRoot)
 $repository = 'ArtusDev0976/ResidoV2-Documentation'
 $remote = "https://github.com/$repository.git"
 gh api user --jq .login
-if ($LASTEXITCODE -ne 0) { throw 'Connexion GitHub requise : gh auth login -h github.com -p https -w' }
+if ($LASTEXITCODE -ne 0) { throw 'Connexion GitHub requise : gh auth login -h github.com -p https -w --scopes workflow' }
 & (Join-Path $PSScriptRoot 'build-guide.ps1')
 if (-not $?) { throw 'Generation des guides en echec' }
 python scripts/verify-documentation.py

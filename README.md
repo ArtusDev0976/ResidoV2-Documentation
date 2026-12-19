@@ -34,9 +34,11 @@ Les anciens guides de comptabilité et de mouvements sont conservés comme réf�
 Le workflow `.github/workflows/documentation.yml` reconstruit, vérifie et déploie
 uniquement le dossier `docs/` à chaque push sur `main`.
 
-Pour la première publication, depuis ce répertoire avec GitHub CLI connecté :
+Pour la première publication, depuis ce répertoire avec GitHub CLI connecté
+(le droit `workflow` permet de publier le déploiement automatique) :
 
 ```powershell
+gh auth login -h github.com -p https -w --scopes workflow
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-github.ps1
 ```
 

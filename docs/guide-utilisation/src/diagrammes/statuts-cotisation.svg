@@ -1,0 +1,86 @@
+<svg viewBox="0 0 960 300" role="img"
+           aria-label="Machine à états d'une cotisation : depuis En attente, l'appel d'acompte mène à Acompte appelé puis Acompte payé ; l'appel de cotisation mène à Appel émis ; les paiements mènent à Payée partiellement puis Soldée ; le dépassement d'échéance mène à Impayée puis En relance.">
+        <defs>
+          <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+          <marker id="ar3-g" viewBox="0 0 10 10" refX="9" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#1F7F53"/>
+          </marker>
+          <marker id="ar3-r" viewBox="0 0 10 10" refX="9" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#B93B36"/>
+          </marker>
+        </defs>
+
+        <rect x="12" y="112" width="128" height="46" rx="23"
+              fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="76" y="140" text-anchor="middle" font-size="12" fill="currentColor">En attente</text>
+
+        <line x1="140" y1="135" x2="196" y2="112" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar3)"/>
+        <text x="168" y="105" text-anchor="middle" font-size="9.5" fill="currentColor" opacity=".75">appel acompte</text>
+
+        <rect x="198" y="64" width="140" height="46" rx="23"
+              fill="none" stroke="#A46B0C" stroke-width="1.5"/>
+        <text x="268" y="92" text-anchor="middle" font-size="12" fill="#A46B0C">Acompte appelé</text>
+
+        <line x1="338" y1="87" x2="396" y2="87" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar3)"/>
+        <text x="367" y="79" text-anchor="middle" font-size="9.5" fill="currentColor" opacity=".75">paiement</text>
+
+        <rect x="398" y="64" width="140" height="46" rx="23"
+              fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="468" y="92" text-anchor="middle" font-size="12" fill="currentColor">Acompte payé</text>
+
+        <line x1="140" y1="140" x2="196" y2="163" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar3)"/>
+        <text x="168" y="180" text-anchor="middle" font-size="9.5" fill="currentColor" opacity=".75">appel cotisation</text>
+
+        <rect x="198" y="164" width="140" height="46" rx="23"
+              fill="none" stroke="#A46B0C" stroke-width="1.5"/>
+        <text x="268" y="186" text-anchor="middle" font-size="12" fill="#A46B0C">Appel cotisation</text>
+        <text x="268" y="200" text-anchor="middle" font-size="10" fill="#A46B0C">émis</text>
+
+        <path d="M468,110 L468,140 L546,140" fill="none" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar3)"/>
+        <line x1="338" y1="187" x2="546" y2="187" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar3)"/>
+        <text x="440" y="180" text-anchor="middle" font-size="9.5" fill="currentColor" opacity=".75">paiement partiel</text>
+
+        <rect x="548" y="116" width="150" height="46" rx="23"
+              fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="623" y="138" text-anchor="middle" font-size="12" fill="currentColor">Payée</text>
+        <text x="623" y="152" text-anchor="middle" font-size="10" fill="currentColor">partiellement</text>
+
+        <line x1="698" y1="132" x2="782" y2="105" stroke="#1F7F53"
+              stroke-width="1.4" marker-end="url(#ar3-g)"/>
+        <text x="742" y="98" text-anchor="middle" font-size="9.5" fill="#1F7F53">solde reçu</text>
+
+        <rect x="784" y="62" width="164" height="46" rx="23"
+              fill="none" stroke="#1F7F53" stroke-width="2"/>
+        <text x="866" y="90" text-anchor="middle" font-size="12" font-weight="600" fill="#1F7F53">Soldée</text>
+
+        <!-- Impayée -->
+        <path d="M268,210 L268,248 L500,248" fill="none" stroke="#B93B36"
+              stroke-width="1.4" marker-end="url(#ar3-r)"/>
+        <text x="380" y="241" text-anchor="middle" font-size="9.5" fill="#B93B36">échéance dépassée — automatique</text>
+
+        <rect x="502" y="226" width="136" height="46" rx="23"
+              fill="none" stroke="#B93B36" stroke-width="2"/>
+        <text x="570" y="254" text-anchor="middle" font-size="12" font-weight="600" fill="#B93B36">Impayée</text>
+
+        <line x1="638" y1="249" x2="700" y2="249" stroke="#B93B36"
+              stroke-width="1.4" marker-end="url(#ar3-r)"/>
+        <text x="669" y="242" text-anchor="middle" font-size="9.5" fill="#B93B36">relance</text>
+
+        <rect x="702" y="226" width="136" height="46" rx="23"
+              fill="none" stroke="#B93B36" stroke-width="1.5"/>
+        <text x="770" y="254" text-anchor="middle" font-size="12" fill="#B93B36">En relance</text>
+
+        <path d="M838,238 L890,238 L890,110" fill="none" stroke="#1F7F53"
+              stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar3-g)"/>
+        <text x="906" y="180" text-anchor="middle" font-size="9.5" fill="#1F7F53">régularisation</text>
+      </svg>

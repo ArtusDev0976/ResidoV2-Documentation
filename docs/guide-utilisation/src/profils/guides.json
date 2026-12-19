@@ -1,0 +1,22 @@
+{
+  "administrateur": {
+    "titre": "Guide administrateur",
+    "description": "Installer et exploiter Resido, administrer les comptes et les droits, configurer les associations et accompagner tous les métiers.",
+    "chapitres": ["profils/commun.md", "profils/administrateur.md", "01-ch1.md", "02-ch2.md", "03-ch3.md", "04-ch4.md", "profils/comite.md", "09-ch9.md", "05-ch5.md", "06-ch6.md", "06b-exemples-paiements.md", "07-ch7.md", "08-ch8.md", "10-ch10.md", "11-ch11.md", "profils/taches.md", "12-ch12.md", "13-ch13.md", "14-ch14.md", "profils/exploitation.md"]
+  },
+  "comptable": {
+    "titre": "Guide comptable et trésorier",
+    "description": "Préparer le budget, suivre les cotisations, traiter les mouvements bancaires et les factures, contrôler la comptabilité et les impayés.",
+    "chapitres": ["profils/commun.md", "profils/comptable.md", "09-ch9.md", "05-ch5.md", "06-ch6.md", "06b-exemples-paiements.md", "07-ch7.md", "08-ch8.md", "11-ch11.md", "profils/taches.md"]
+  },
+  "proprietaire": {
+    "titre": "Guide propriétaire",
+    "description": "Se connecter, retrouver ses lots et ses cotisations, consulter ses documents et comprendre les limites de son accès personnel.",
+    "chapitres": ["profils/commun.md", "profils/proprietaire.md"]
+  },
+  "utilisateur": {
+    "titre": "Guide utilisateur",
+    "description": "Utiliser Resido au quotidien selon son rôle : gestionnaire, président, secrétaire, membre du comité ou vérificateur aux comptes.",
+    "chapitres": ["profils/commun.md", "profils/utilisateur.md", "02-ch2.md", "03-ch3.md", "04-ch4.md", "profils/comite.md", "09-ch9.md", "05-ch5.md", "06-ch6.md", "06b-exemples-paiements.md", "07-ch7.md", "08-ch8.md", "10-ch10.md", "11-ch11.md", "profils/taches.md"]
+  }
+}

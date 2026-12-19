@@ -1,0 +1,84 @@
+<svg viewBox="0 0 960 350" role="img"
+     aria-label="Résolution d'un droit : trois origines de rôles — Admin global, affectations par ASL avec dates de mandat, et Owner dérivé des lots détenus — donnent les rôles retenus, que le mode de gestion de l'ASL combine à la table role_permission pour produire le niveau effectif par module et la liste des actes engageants autorisés.">
+  <defs>
+    <marker id="hab-ar" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+    <marker id="hab-ar-a" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B4FE0"/>
+    </marker>
+  </defs>
+
+  <text x="14" y="18" font-size="10" font-weight="700" fill="currentColor"
+        opacity=".55" letter-spacing="1.2">D'OÙ VIENNENT LES RÔLES</text>
+  <text x="510" y="18" font-size="10" font-weight="700" fill="currentColor"
+        opacity=".55" letter-spacing="1.2">CE QUI EST CALCULÉ</text>
+  <line x1="0" y1="28" x2="960" y2="28" stroke="currentColor" stroke-width="1" opacity=".25"/>
+
+  <!-- Origines -->
+  <rect x="14" y="44" width="216" height="54" rx="5"
+        fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="122" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Admin</text>
+  <text x="122" y="84" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">portée globale, sans ASL</text>
+
+  <rect x="14" y="112" width="216" height="66" rx="5"
+        fill="none" stroke="#5B4FE0" stroke-width="1.8"/>
+  <text x="122" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="#5B4FE0">utilisateur_role</text>
+  <text x="122" y="151" text-anchor="middle" font-size="10.5" fill="#5B4FE0">affectation par ASL</text>
+  <text x="122" y="167" text-anchor="middle" font-size="10.5" fill="#5B4FE0">avec dates de mandat</text>
+
+  <rect x="14" y="192" width="216" height="66" rx="5"
+        fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="122" y="214" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Owner</text>
+  <text x="122" y="231" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">dérivé des lots détenus</text>
+  <text x="122" y="247" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">jamais affecté à la main</text>
+
+  <!-- Convergence -->
+  <line x1="230" y1="71"  x2="286" y2="140" stroke="currentColor" stroke-width="1.2" marker-end="url(#hab-ar)"/>
+  <line x1="230" y1="145" x2="286" y2="150" stroke="#5B4FE0" stroke-width="1.5" marker-end="url(#hab-ar-a)"/>
+  <line x1="230" y1="225" x2="286" y2="162" stroke="currentColor" stroke-width="1.2" marker-end="url(#hab-ar)"/>
+
+  <rect x="288" y="124" width="176" height="56" rx="5"
+        fill="none" stroke="#5B4FE0" stroke-width="2"/>
+  <text x="376" y="147" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5B4FE0">Rôles retenus</text>
+  <text x="376" y="165" text-anchor="middle" font-size="10.5" fill="#5B4FE0">le cumul est possible</text>
+
+  <!-- Mode de gestion -->
+  <rect x="288" y="248" width="176" height="60" rx="5"
+        fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="376" y="270" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Mode de l'ASL</text>
+  <text x="376" y="287" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">auto-gérée</text>
+  <text x="376" y="302" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">ou déléguée</text>
+
+  <line x1="464" y1="152" x2="524" y2="168" stroke="currentColor" stroke-width="1.3" marker-end="url(#hab-ar)"/>
+  <line x1="464" y1="278" x2="524" y2="196" stroke="currentColor" stroke-width="1.3"
+        stroke-dasharray="4 3" marker-end="url(#hab-ar)"/>
+
+  <!-- Table de correspondance -->
+  <rect x="526" y="150" width="176" height="60" rx="5"
+        fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="614" y="173" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">role_permission</text>
+  <text x="614" y="191" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">une ligne par mode</text>
+
+  <!-- Sorties -->
+  <line x1="702" y1="168" x2="756" y2="118" stroke="currentColor" stroke-width="1.3" marker-end="url(#hab-ar)"/>
+  <line x1="702" y1="192" x2="756" y2="246" stroke="currentColor" stroke-width="1.3" marker-end="url(#hab-ar)"/>
+
+  <rect x="758" y="86" width="188" height="64" rx="5"
+        fill="none" stroke="#1F7F53" stroke-width="1.8"/>
+  <text x="852" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="#1F7F53">Niveau par module</text>
+  <text x="852" y="125" text-anchor="middle" font-size="10.5" fill="#1F7F53">· L É G — le maximum</text>
+  <text x="852" y="140" text-anchor="middle" font-size="10.5" fill="#1F7F53">l'emporte en cas de cumul</text>
+
+  <rect x="758" y="214" width="188" height="64" rx="5"
+        fill="none" stroke="#1F7F53" stroke-width="1.8"/>
+  <text x="852" y="236" text-anchor="middle" font-size="12" font-weight="600" fill="#1F7F53">Actes engageants</text>
+  <text x="852" y="253" text-anchor="middle" font-size="10.5" fill="#1F7F53">21 verbes nommés,</text>
+  <text x="852" y="268" text-anchor="middle" font-size="10.5" fill="#1F7F53">accordés un à un</text>
+
+  <text x="480" y="336" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".65">
+    API : droits recalculés à chaque opération ; menus actualisés à la connexion.
+  </text>
+</svg>

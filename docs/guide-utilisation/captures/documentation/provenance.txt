@@ -1,0 +1,3 @@
+Captures régénérables : dotnet run --project ControlsGallery -- --design-preview --export-documentation
+Vues et styles de production Resido. Données fictives en mémoire uniquement. Aucun dépôt, appel API ou accès PostgreSQL.
+Chaque vue existe en clair et en sombre. Les captures propriétaire désactivent les commandes de gestion.

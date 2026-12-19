@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation Resido</title>
+  <script>
+    const target = new URL('guide-utilisation/guide-utilisateur.html', location.href);
+    const theme = new URLSearchParams(location.search).get('appTheme');
+    if (theme === 'light' || theme === 'dark') target.searchParams.set('appTheme', theme);
+    location.replace(target.href);
+  </script>
+</head>
+<body>
+  <h1>Documentation Resido</h1>
+  <p>Choisissez votre guide :</p>
+  <ul>
+    <li><a href="guide-utilisation/guide-administrateur.html">Administrateur</a></li>
+    <li><a href="guide-utilisation/guide-comptable.html">Comptable / trésorier</a></li>
+    <li><a href="guide-utilisation/guide-proprietaire.html">Propriétaire</a></li>
+    <li><a href="guide-utilisation/guide-utilisateur.html">Utilisateur</a></li>
+  </ul>
+</body>
+</html>

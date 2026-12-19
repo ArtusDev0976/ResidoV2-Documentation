@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
+    <DocumentationShell Condition="'$(OS)' == 'Windows_NT'">powershell</DocumentationShell>
+    <DocumentationShell Condition="'$(OS)' != 'Windows_NT'">pwsh</DocumentationShell>
+  </PropertyGroup>
+  <Target Name="BuildGuides" BeforeTargets="BeforeBuild">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="$(DocumentationShell) -NoProfile -ExecutionPolicy Bypass -File scripts/build-guide.ps1" />
+  </Target>
+  <Target Name="VerifyDocumentation" DependsOnTargets="BuildGuides">
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="python scripts/verify-documentation.py" />
+    <Exec WorkingDirectory="$(MSBuildProjectDirectory)" Command="node scripts/verify-documentation-behavior.cjs" />
+  </Target>
+</Project>

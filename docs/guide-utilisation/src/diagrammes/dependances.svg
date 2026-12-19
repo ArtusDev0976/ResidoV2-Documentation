@@ -1,0 +1,89 @@
+<svg viewBox="0 0 960 250" role="img"
+           aria-label="Chaîne de dépendances de la mise en place : le lotissement conditionne les lots et les paramètres, les lots et les propriétaires se rejoignent dans l'association lot-propriétaire, à laquelle s'ajoute le compte bancaire avant de pouvoir facturer.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+          <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#5B4FE0"/>
+          </marker>
+        </defs>
+
+        <!-- Étape 1 : lotissement -->
+        <rect x="10" y="70" width="150" height="56" rx="5"
+              fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="85" y="93" text-anchor="middle" font-size="13" font-weight="600"
+              fill="currentColor">Lotissement</text>
+        <text x="85" y="111" text-anchor="middle" font-size="11" fill="currentColor"
+              opacity=".7">l'élément racine</text>
+
+        <!-- Paramètres (branche) -->
+        <rect x="10" y="165" width="150" height="50" rx="5"
+              fill="none" stroke="currentColor" stroke-width="1.5"
+              stroke-dasharray="4 3"/>
+        <text x="85" y="187" text-anchor="middle" font-size="12" fill="currentColor">Paramètres</text>
+        <text x="85" y="203" text-anchor="middle" font-size="10.5" fill="currentColor"
+              opacity=".7">répartition, relances</text>
+        <line x1="85" y1="126" x2="85" y2="163" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar)"/>
+
+        <!-- Étape 2 : lots -->
+        <rect x="235" y="26" width="150" height="56" rx="5"
+              fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="310" y="49" text-anchor="middle" font-size="13" font-weight="600"
+              fill="currentColor">Lots</text>
+        <text x="310" y="67" text-anchor="middle" font-size="11" fill="currentColor"
+              opacity=".7">numéro, surface</text>
+
+        <!-- Étape 3 : propriétaires -->
+        <rect x="235" y="114" width="150" height="56" rx="5"
+              fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="310" y="137" text-anchor="middle" font-size="13" font-weight="600"
+              fill="currentColor">Propriétaires</text>
+        <text x="310" y="155" text-anchor="middle" font-size="11" fill="currentColor"
+              opacity=".7">personne ou couple</text>
+
+        <line x1="160" y1="90" x2="233" y2="58" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar)"/>
+
+        <!-- Étape 4 : association -->
+        <rect x="460" y="70" width="164" height="56" rx="5"
+              fill="none" stroke="#5B4FE0" stroke-width="2"/>
+        <text x="542" y="93" text-anchor="middle" font-size="13" font-weight="600"
+              fill="#5B4FE0">Association</text>
+        <text x="542" y="111" text-anchor="middle" font-size="11" fill="#5B4FE0">lot ↔ propriétaire</text>
+
+        <line x1="385" y1="58" x2="458" y2="88" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar)"/>
+        <line x1="385" y1="142" x2="458" y2="112" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar)"/>
+
+        <!-- Étape 5 : compte bancaire -->
+        <rect x="460" y="165" width="164" height="50" rx="5"
+              fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="542" y="187" text-anchor="middle" font-size="12" fill="currentColor">Compte bancaire</text>
+        <text x="542" y="203" text-anchor="middle" font-size="10.5" fill="currentColor"
+              opacity=".7">solde d'ouverture</text>
+
+        <!-- Aboutissement -->
+        <rect x="700" y="70" width="250" height="56" rx="5"
+              fill="none" stroke="#5B4FE0" stroke-width="2"/>
+        <text x="825" y="93" text-anchor="middle" font-size="13" font-weight="600"
+              fill="#5B4FE0">Prêt à facturer</text>
+        <text x="825" y="111" text-anchor="middle" font-size="11" fill="#5B4FE0">le cycle annuel peut démarrer</text>
+
+        <line x1="624" y1="98" x2="698" y2="98" stroke="#5B4FE0"
+              stroke-width="1.5" marker-end="url(#ar-a)"/>
+        <line x1="624" y1="190" x2="670" y2="190" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M670,190 L688,190 L688,110" fill="none" stroke="currentColor"
+              stroke-width="1.2" marker-end="url(#ar)"/>
+
+        <text x="85" y="240" text-anchor="middle" font-size="10.5"
+              font-weight="600" fill="currentColor" opacity=".55">ÉTAPE 1</text>
+        <text x="310" y="240" text-anchor="middle" font-size="10.5"
+              font-weight="600" fill="currentColor" opacity=".55">ÉTAPE 2</text>
+        <text x="542" y="240" text-anchor="middle" font-size="10.5"
+              font-weight="600" fill="currentColor" opacity=".55">ÉTAPE 3</text>
+      </svg>

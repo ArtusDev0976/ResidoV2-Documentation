@@ -1,0 +1,14 @@
+#menu-toggle{position:fixed;z-index:20;top:18px;left:244px;width:34px;height:38px;border:1px solid #58738c;border-radius:8px;background:#173c5c;color:white;font-size:26px;line-height:1}
+#sidebar-content{padding-top:42px}
+body.menu-collapsed aside.sidebar{width:64px;padding:0}
+body.menu-collapsed #menu-toggle{left:15px}
+body.menu-collapsed main{margin-left:64px}
+#sidebar-content[hidden]{display:none}
+@media(max-width:900px){
+ #menu-toggle{position:absolute;left:auto;right:18px;top:18px}
+ #sidebar-content{padding-top:0}
+ body.menu-collapsed aside.sidebar{width:100%;height:72px}
+ body.menu-collapsed #menu-toggle{left:18px;right:auto}
+ body.menu-collapsed main{margin-left:0}
+}
+@media print{#menu-toggle{display:none!important}body.menu-collapsed main{margin:0}}

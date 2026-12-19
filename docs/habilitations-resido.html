@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habilitations Resido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
+
+<style>
+:root {
+  --ground: #F6F7F5;
+  --surface: #FFFFFF;
+  --surface-2: #EDF1EE;
+  --line: #D6DCD7;
+  --line-strong: #B9C3BC;
+  --ink: #141C19;
+  --ink-2: #46534D;
+  --ink-3: #78847E;
+  --accent: #0E5A48;
+  --accent-ink: #FFFFFF;
+  --brass: #7E5F17;
+  --brass-soft: #F2EBD8;
+  --alert: #8C3B2E;
+  --alert-soft: #F6E7E3;
+
+  --l0-bg: transparent;      --l0-fg: #A3ADA8;  --l0-bd: var(--line);
+  --l1-bg: #E3EDE8;          --l1-fg: #2C5F51;  --l1-bd: #C6DCD3;
+  --l2-bg: #ADD2C3;          --l2-fg: #123F33;  --l2-bd: #8FBFAD;
+  --l3-bg: #0E5A48;          --l3-fg: #F2F8F5;  --l3-bd: #0E5A48;
+
+  --shadow: 0 1px 2px rgba(20,28,25,.05), 0 8px 24px -16px rgba(20,28,25,.22);
+
+  --measure: 68ch;
+  --s1: .35rem; --s2: .7rem; --s3: 1.1rem; --s4: 1.75rem; --s5: 2.75rem; --s6: 4.25rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0D1412;
+    --surface: #141D1A;
+    --surface-2: #1C2724;
+    --line: #2B3A34;
+    --line-strong: #3C4E47;
+    --ink: #E7EEEA;
+    --ink-2: #A6B4AD;
+    --ink-3: #76847D;
+    --accent: #52C2A0;
+    --accent-ink: #06211A;
+    --brass: #C9A24A;
+    --brass-soft: #2A2415;
+    --alert: #DE8375;
+    --alert-soft: #2E1B18;
+
+    --l0-bg: transparent;    --l0-fg: #5C6A64;  --l0-bd: var(--line);
+    --l1-bg: #1B302A;        --l1-fg: #8FCDB8;  --l1-bd: #2A473E;
+    --l2-bg: #2F6455;        --l2-fg: #D8F0E6;  --l2-bd: #3C7A68;
+    --l3-bg: #52C2A0;        --l3-fg: #06211A;  --l3-bd: #52C2A0;
+
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground: #0D1412;
+  --surface: #141D1A;
+  --surface-2: #1C2724;
+  --line: #2B3A34;
+  --line-strong: #3C4E47;
+  --ink: #E7EEEA;
+  --ink-2: #A6B4AD;
+  --ink-3: #76847D;
+  --accent: #52C2A0;
+  --accent-ink: #06211A;
+  --brass: #C9A24A;
+  --brass-soft: #2A2415;
+  --alert: #DE8375;
+  --alert-soft: #2E1B18;
+
+  --l0-bg: transparent;    --l0-fg: #5C6A64;  --l0-bd: var(--line);
+  --l1-bg: #1B302A;        --l1-fg: #8FCDB8;  --l1-bd: #2A473E;
+  --l2-bg: #2F6455;        --l2-fg: #D8F0E6;  --l2-bd: #3C7A68;
+  --l3-bg: #52C2A0;        --l3-fg: #06211A;  --l3-bd: #52C2A0;
+
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 var(--s3) var(--s6);
+}
+
+.wrap { max-width: 1180px; margin: 0 auto; }
+.col  { max-width: var(--measure); }
+
+h1, h2, h3 {
+  font-family: Newsreader, ui-serif, Georgia, serif;
+  font-weight: 500;
+  text-wrap: balance;
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* ---------- masthead ---------- */
+.masthead {
+  border-bottom: 1px solid var(--line);
+  padding: var(--s6) 0 var(--s4);
+  margin-bottom: var(--s5);
+  display: flex; flex-direction: column; gap: var(--s3);
+}
+.eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); letter-spacing: -.015em; }
+.lede { font-size: 1.1rem; color: var(--ink-2); max-width: var(--measure); }
+.meta {
+  display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .74rem; color: var(--ink-3); letter-spacing: .02em;
+  padding-top: var(--s2);
+}
+
+/* ---------- sections ---------- */
+section { margin-bottom: var(--s6); scroll-margin-top: var(--s3); }
+.sec-head { display: flex; gap: var(--s3); align-items: baseline; margin-bottom: var(--s3); }
+.sec-num {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .8rem; color: var(--accent); font-weight: 600;
+  padding-top: .45rem; flex: none; min-width: 2.2rem;
+}
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.01em; }
+h3 {
+  font-size: 1.12rem; margin: var(--s4) 0 var(--s2);
+  letter-spacing: -.005em;
+}
+p { margin: 0 0 var(--s3); max-width: var(--measure); }
+p.tight { margin-bottom: var(--s2); }
+ul { margin: 0 0 var(--s3); padding-left: 1.15rem; max-width: var(--measure); }
+li { margin-bottom: var(--s1); }
+strong { font-weight: 600; }
+em { font-style: italic; }
+
+code, .mono {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .86em;
+}
+p code, li code, td code {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: .06em .32em;
+  color: var(--ink);
+}
+
+/* ---------- decision ledger ---------- */
+.ledger { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.ledger-row { display: grid; grid-template-columns: minmax(11rem, 15rem) 1fr; gap: 1px; background: var(--line); }
+.ledger-row > div { background: var(--surface); padding: var(--s2) var(--s3); }
+.ledger-q { color: var(--ink-2); font-size: .88rem; }
+.ledger-a { font-weight: 500; }
+.ledger-a small { display: block; font-weight: 400; color: var(--ink-3); font-size: .82rem; margin-top: .15rem; }
+@media (max-width: 640px) { .ledger-row { grid-template-columns: 1fr; } }
+
+/* ---------- role cards ---------- */
+.roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: var(--s3); }
+.role {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: var(--s3); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: var(--s2);
+}
+.role-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); }
+.role-code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 1.02rem; font-weight: 600; color: var(--ink); letter-spacing: -.01em;
+}
+.scope {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .66rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .18rem .45rem; border-radius: 3px; white-space: nowrap;
+  border: 1px solid var(--line-strong); color: var(--ink-2); background: var(--surface-2);
+}
+.scope.global { border-color: var(--accent); color: var(--accent); background: transparent; }
+.scope.own { border-color: var(--brass); color: var(--brass); background: transparent; }
+.role-fr { font-family: Newsreader, serif; font-size: 1.05rem; color: var(--ink-2); font-style: italic; margin-top: -.35rem; }
+.role p { font-size: .9rem; margin: 0; color: var(--ink-2); }
+.role .note { font-size: .82rem; color: var(--ink-3); border-top: 1px dashed var(--line); padding-top: var(--s2); margin-top: auto; }
+
+/* ---------- level chips ---------- */
+.lvl {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.55rem; height: 1.55rem; border-radius: 4px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .78rem; font-weight: 600; line-height: 1;
+  border: 1px solid transparent;
+}
+.l0 { background: var(--l0-bg); color: var(--l0-fg); border-color: var(--l0-bd); }
+.l1 { background: var(--l1-bg); color: var(--l1-fg); border-color: var(--l1-bd); }
+.l2 { background: var(--l2-bg); color: var(--l2-fg); border-color: var(--l2-bd); }
+.l3 { background: var(--l3-bg); color: var(--l3-fg); border-color: var(--l3-bd); }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-bottom: var(--s3); font-size: .85rem; color: var(--ink-2); }
+.legend-item { display: inline-flex; align-items: center; gap: .45rem; }
+
+/* ---------- matrix ---------- */
+.scroller {
+  overflow-x: auto; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); box-shadow: var(--shadow);
+}
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .88rem; }
+th, td { padding: .5rem .55rem; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--surface-2); color: var(--ink);
+  font-weight: 600; font-size: .8rem;
+  border-bottom: 1px solid var(--line-strong);
+  vertical-align: bottom;
+}
+thead th .rolename { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .78rem; display: block; }
+thead th .dualtag {
+  display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .6rem; font-weight: 400; color: var(--brass); letter-spacing: .04em; margin-top: .15rem;
+}
+th.rowhead, td.rowhead {
+  position: sticky; left: 0; z-index: 1;
+  text-align: left; background: var(--surface);
+  border-right: 1px solid var(--line-strong);
+  font-weight: 500; min-width: 12.5rem;
+}
+thead th.rowhead { z-index: 3; background: var(--surface-2); }
+td.rowhead small { display: block; font-weight: 400; color: var(--ink-3); font-size: .76rem; white-space: normal; line-height: 1.35; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--surface-2); }
+tbody tr:hover td.rowhead { background: var(--surface-2); }
+.dual { display: inline-flex; align-items: center; gap: .18rem; }
+.sep { color: var(--ink-3); font-size: .7rem; }
+
+/* verbs table */
+.verbs td, .verbs th { padding: .42rem .5rem; }
+.verbs td.rowhead { min-width: 17rem; }
+.verbs td.rowhead code { background: none; border: none; padding: 0; color: var(--ink); font-weight: 500; }
+.dot { display: inline-block; width: .62rem; height: .62rem; border-radius: 50%; background: var(--accent); }
+.dot.off { background: transparent; border: 1px solid var(--l0-bd); }
+.tag-a {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .58rem; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--brass); border: 1px solid var(--brass); border-radius: 3px;
+  padding: .1rem .22rem; vertical-align: middle;
+}
+
+/* ---------- code block ---------- */
+pre {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: var(--s3); overflow-x: auto; margin: 0 0 var(--s3);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .8rem; line-height: 1.65; color: var(--ink);
+  box-shadow: var(--shadow);
+}
+pre .c { color: var(--ink-3); font-style: italic; }
+pre .k { color: var(--accent); font-weight: 500; }
+
+/* ---------- callouts ---------- */
+.callout {
+  border-left: 3px solid var(--brass); background: var(--brass-soft);
+  padding: var(--s3); border-radius: 0 6px 6px 0; margin: 0 0 var(--s3);
+  max-width: var(--measure);
+}
+.callout.danger { border-left-color: var(--alert); background: var(--alert-soft); }
+.callout p:last-child { margin-bottom: 0; }
+.callout .label {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--brass); display: block; margin-bottom: var(--s1); font-weight: 600;
+}
+.callout.danger .label { color: var(--alert); }
+
+/* ---------- steps ---------- */
+.steps { list-style: none; padding: 0; counter-reset: step; max-width: var(--measure); }
+.steps li {
+  counter-increment: step; position: relative; padding-left: 2.6rem; margin-bottom: var(--s3);
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: .05rem;
+  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .74rem; font-weight: 600;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: var(--accent-ink);
+}
+.steps li strong { display: block; margin-bottom: .15rem; }
+.steps li span { color: var(--ink-2); font-size: .92rem; }
+
+hr { border: none; border-top: 1px solid var(--line); margin: var(--s5) 0; }
+
+a { color: var(--accent); }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; }
+  img, svg { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<aside style="padding:16px;background:#fff3cd;color:#332701">Document de conception historique. Pour le fonctionnement actuel avec comptes Resido et API, consulter <a href="../Resido.Api/README.md">la documentation API</a> et <a href="guide-utilisation/guide-resido.html#ch13">le guide des habilitations</a>.</aside>
+
+<div class="wrap">
+
+<header class="masthead">
+  <span class="eyebrow">Resido V2 · note de conception</span>
+  <h1>Habilitations Resido</h1>
+  <p class="lede">Huit rôles, quinze modules, quatre niveaux et vingt et un actes engageants — le modèle d'autorisation retenu pour Resido, ses tables, ses règles de session, ses points d'application dans le code, et ce qu'il ne protège pas.</p>
+  <div class="meta">
+    <span>27 août 2026</span>
+    <span>·</span>
+    <span>réflexion — aucun code écrit</span>
+    <span>·</span>
+    <span>13 décisions arbitrées</span>
+    <span>·</span>
+    <span>5 tables nouvelles</span>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="constat">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Le point de départ</h2></div>
+  <div class="col">
+    <p>Resido n'a aujourd'hui <strong>aucune notion d'utilisateur</strong>. Pas d'écran de connexion, pas d'identité courante, aucune vérification de droit nulle part. Mais le terrain est largement préparé, souvent sans que le code s'en serve.</p>
+
+    <h3>Ce qui existe déjà et va servir</h3>
+    <ul>
+      <li><code>personne</code> porte <code>login</code>, <code>mot_de_passe_hash</code>, <code>est_admin</code>, <code>actif</code>, <code>derniere_connexion</code> — aucune ligne de code ne les lit.</li>
+      <li><code>comite_membre(lotissement_id, personne_id, role, date_debut_mandat, date_fin_mandat, actif)</code> est <em>déjà</em> une table d'affectation de rôle par ASL, historisée par mandat. Les valeurs employées sont <code>president</code>, <code>co_president</code>, <code>caissier</code>.</li>
+      <li><code>propriete(lot_id, proprietaire_id, date_debut, date_fin)</code> historise les détentions — c'est la clé du périmètre propriétaire.</li>
+      <li><code>journal_audit</code>, <code>log_connexion</code>, <code>token_securite</code> sont créées et inutilisées.</li>
+      <li><code>DatabaseContext.SetUtilisateurAsync()</code> pose déjà <code>SET LOCAL app.utilisateur_id</code> — le crochet d'audit est écrit mais jamais appelé.</li>
+      <li><code>MenuViewModel.ApplyAvailablePages(IReadOnlySet&lt;MenuPage&gt;)</code> sait déjà masquer une page et replier une section devenue vide.</li>
+      <li>Les états de validation existent : <code>budget.statut</code> + <code>date_approbation</code>, <code>exercice_comptable.statut</code> + <code>clos_par_id</code>, <code>facture.statut</code> + <code>saisi_par_id</code>.</li>
+    </ul>
+
+    <h3>Ce qui manque, au-delà des droits</h3>
+    <ul>
+      <li><code>login</code> n'a <strong>aucune contrainte d'unicité</strong>, alors que <code>PersonneRepository.GetByLoginAsync</code> l'interroge comme une clé.</li>
+      <li><code>LotRepository</code> fabrique des logins factices du type <code>nomprenom_&lt;guid&gt;</code> à la création d'un propriétaire. Ces lignes deviendraient des comptes fantômes le jour où le login sert vraiment.</li>
+      <li><code>personne</code> mélange deux choses : une personne au sens métier (un propriétaire, un membre du comité) et un compte de connexion. Il faut pouvoir dire « cette personne existe mais n'a pas de compte ».</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="decisions">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Les treize décisions actées</h2></div>
+  <p class="col">Tout ce qui suit découle de ces arbitrages. Ils sont réunis ici pour servir de référence quand une règle du document paraîtra arbitraire.</p>
+
+  <div class="ledger">
+    <div class="ledger-row"><div class="ledger-q">Utilisateurs du client lourd</div><div class="ledger-a">Gestionnaires uniquement<small>Les propriétaires passeront par un portail web séparé, plus tard. Le modèle de rôles est conçu pour les deux canaux dès maintenant.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Contexte d'exploitation</div><div class="ledger-a">Les deux modes coexistent<small>Certaines ASL sont déléguées à un gestionnaire, d'autres auto-gérées par leur bureau.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Configurabilité</div><div class="ledger-a">Catalogue de rôles fermé, matrice en base<small>Les rôles sont connus du code ; la matrice rôle × permission vit en base, seedée puis ajustable.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Point d'application</div><div class="ledger-a">C# d'abord, API plus tard<small>Le portail propriétaires imposera une API, qui deviendra le point d'application réel pour tous.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Forme des permissions</div><div class="ledger-a">Niveau par module + verbes métier<small>Aucun / Lecture / Écriture / Gestion, plus une liste courte d'actes engageants nommés.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Droits des élus</div><div class="ledger-a">Résolus selon le mode de l'ASL<small>Opérationnels en auto-gérée, lecture et validation en déléguée.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Rôles ajoutés</div><div class="ledger-a">Secretary, Auditor, BoardMember<small>Accountant écarté : le Treasurer et le Manager couvrent le besoin.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Co-président</div><div class="ledger-a">Fusionné dans President<small>Le distinguo redevient un titre d'affichage porté par comite_membre.role.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Périmètre propriétaire</div><div class="ledger-a">Sa période de détention + collectif<small>Plus les documents collectifs de l'ASL, sans limite de période.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Authentification</div><div class="ledger-a">Login + mot de passe applicatif<small>Argon2id, verrouillage après échecs, réinitialisation par jeton à usage unique.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Validation</div><div class="ledger-a">Simple permission, pas de circuit<small>Qui détient le verbe l'exécute ; l'audit trace qui, quoi, quand.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Cumul de rôles</div><div class="ledger-a">Libre, droits en union<small>Plusieurs rôles, plusieurs ASL ; sur une ASL donnée, l'union des rôles actifs.</small></div></div>
+    <div class="ledger-row"><div class="ledger-q">Comportement de l'interface</div><div class="ledger-a">Pages masquées, actions grisées<small>Avec infobulle indiquant le rôle requis sur les actions désactivées.</small></div></div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="roles">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Le catalogue des rôles</h2></div>
+  <p class="col">Huit rôles, codes en anglais, catalogue fermé côté code. Trois portées : <strong>globale</strong> (toutes les ASL), <strong>par ASL</strong> (affectation explicite), <strong>propre</strong> (dérivée des lots détenus).</p>
+
+  <div class="roles">
+    <article class="role">
+      <div class="role-top"><span class="role-code">Admin</span><span class="scope global">global</span></div>
+      <div class="role-fr">Administrateur</div>
+      <p>Accès intégral à toutes les ASL, plus l'administration de l'outil : comptes, affectations de rôles, matrice de permissions, journal d'audit, paramètres applicatifs, sauvegardes.</p>
+      <div class="note">Seul rôle sans <code>lotissement_id</code>. À réserver à une ou deux personnes ; toute autre autorisation large passe par un Manager multi-ASL.</div>
+    </article>
+
+    <article class="role">
+      <div class="role-top"><span class="role-code">Manager</span><span class="scope">par ASL</span></div>
+      <div class="role-fr">Gestionnaire</div>
+      <p>Le professionnel ou le salarié qui administre un portefeuille d'ASL pour le compte de leurs conseils. Écriture opérationnelle pleine sur ses ASL : lots, propriétaires, cotisations, factures, documents, AG.</p>
+      <div class="note">N'administre jamais les comptes ni les rôles, et n'approuve pas le budget ni la clôture d'exercice — ces actes appartiennent aux élus.</div>
+    </article>
+
+    <article class="role">
+      <div class="role-top"><span class="role-code">President</span><span class="scope">par ASL</span></div>
+      <div class="role-fr">Président · Co-président</div>
+      <p>L'élu qui engage l'association. Sur ses ASL : vue complète, approbation du budget, clôture de l'exercice, publication des PV, engagement des contrats.</p>
+      <div class="note">Un co-président porte ce même rôle ; <code>comite_membre.role</code> conserve le titre pour l'affichage et les documents.</div>
+    </article>
+
+    <article class="role">
+      <div class="role-top"><span class="role-code">Treasurer</span><span class="scope">par ASL</span></div>
+      <div class="role-fr">Trésorier</div>
+      <p>Tient les comptes de ses ASL : trésorerie, rapprochements bancaires, écritures comptables, encaissement des cotisations, paiement des factures.</p>
+      <div class="note">Seul rôle dont la trésorerie et la comptabilité restent en gestion pleine quel que soit le mode — c'est sa fonction statutaire.</div>
+    </article>
+
+    <article class="role">
+      <div class="role-top"><span class="role-code">Secretary</span><span class="scope">par ASL</span></div>
+      <div class="role-fr">Secrétaire</div>
+      <p>Porte la vie collective : convocations, participants, résolutions, votes, rédaction et diffusion des PV, gestion documentaire, communication aux propriétaires.</p>
+      <div class="note">Aucun accès à la trésorerie, à la comptabilité ni au détail nominatif des impayés.</div>
+    </article>
+
+    <article class="role">
+      <div class="role-top"><span class="role-code">BoardMember</span><span class="scope">par ASL</span></div>
+      <div class="role-fr">Membre du comité</div>
+      <p>Élu sans fonction exécutive. Droit de regard sur les budgets, les AG, les documents et les contrats de son ASL.</p>
+      <div class="note">Volontairement privé des données personnelles et du détail des cotisations : un droit de regard n'est pas un droit d'inspection nominative.</div>
+    </article>
+
+    <article class="role">
+      <div class="role-top"><span class="role-code">Auditor</span><span class="scope">par ASL</span></div>
+      <div class="role-fr">Vérificateur aux comptes</div>
+      <p>Lecture seule intégrale sur le champ financier : comptes, budgets, factures, cotisations, pièces justificatives, journal d'audit.</p>
+      <div class="note">Jamais d'écriture, nulle part, quel que soit le mode de gestion. Sert aussi de rôle « expert en consultation » ou « reprise de mandat ».</div>
+    </article>
+
+    <article class="role">
+      <div class="role-top"><span class="role-code">Owner</span><span class="scope own">propre</span></div>
+      <div class="role-fr">Propriétaire</div>
+      <p>Ses lots, ses cotisations, ses appels, ses relances, ses paiements et ses documents, <strong>sur sa période de détention</strong>. Plus les documents collectifs de l'ASL sans limite de période.</p>
+      <div class="note">Non affecté à la main : dérivé de <code>propriete</code> et de ses co-titulaires (§05). Destiné au portail web ; sans usage dans le client lourd.</div>
+    </article>
+  </div>
+
+  <div class="callout" style="margin-top: var(--s4)">
+    <span class="label">Écarté, et pourquoi</span>
+    <p><strong>Accountant</strong> — un comptable externe est soit un Treasurer désigné, soit un Manager au périmètre réduit, soit un Auditor s'il ne fait que vérifier. Un neuvième rôle n'aurait ajouté qu'une ligne de matrice à maintenir.</p>
+    <p><strong>Tenant</strong> (locataire) — hors sujet en ASL : les charges et les décisions engagent le propriétaire du lot, pas son occupant.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="portee">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Comment se calcule le périmètre</h2></div>
+  <div class="col">
+    <p>Un droit n'a de sens qu'attaché à des données. Trois mécanismes de périmètre, et un seul appliqué par rôle.</p>
+
+    <h3>Portée globale</h3>
+    <p><code>Admin</code> uniquement. Son affectation porte <code>lotissement_id = NULL</code>, et une contrainte de cohérence interdit qu'un autre rôle en fasse autant.</p>
+
+    <h3>Portée par ASL</h3>
+    <p>Les six rôles de gestion sont affectés explicitement, ASL par ASL, avec des dates de mandat. Sur une ASL donnée, les droits effectifs d'une personne sont <strong>l'union</strong> de ses rôles actifs à la date du jour sur cette ASL — le président-trésorier d'une petite ASL cumule naturellement les deux.</p>
+    <p>Toute requête se filtre alors sur l'ensemble des ASL autorisées, et le sélecteur d'ASL ne propose que celles-là.</p>
+
+    <h3>Portée propre</h3>
+    <p><code>Owner</code> n'est jamais affecté à la main : il est <em>dérivé</em>. Une personne est propriétaire des lots pour lesquels une ligne de <code>propriete</code> la désigne, et ses données visibles sont bornées par <code>date_debut</code> et <code>date_fin</code> de cette ligne. Concrètement, un appel de cotisation de 2024 n'est visible que par celui qui détenait le lot en 2024.</p>
+    <p>Une exception assumée : les <strong>documents collectifs</strong> de l'ASL — PV d'AG, budgets votés, règlement, comptes annuels — restent lisibles sans borne de période, parce qu'un acquéreur est engagé par des décisions prises avant son arrivée.</p>
+
+    <h3>Le mode de gestion de l'ASL</h3>
+    <p>Une colonne <code>lotissement.mode_gestion</code> vaut <code>autogeree</code> ou <code>deleguee</code>. Elle ne change pas les rôles : elle sélectionne, dans la matrice, la ligne applicable. Chaque entrée de <code>role_permission</code> porte un mode <code>both</code>, <code>autogeree</code> ou <code>deleguee</code>, et la résolution retient les lignes dont le mode correspond à l'ASL ou vaut <code>both</code>.</p>
+    <p>C'est une colonne, pas quatre rôles supplémentaires.</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="indivision">
+  <div class="sec-head"><span class="sec-num">05</span><h2>L'indivision et le démembrement</h2></div>
+  <div class="col">
+    <p>Un lot détenu par plusieurs personnes — indivision successorale, couple séparé, SCI, usufruit et nue-propriété — met en tension le périmètre <code>Owner</code> : qui reçoit l'accès quand <code>propriete</code> n'admet qu'un seul détenteur actif par lot ?</p>
+
+    <h3>La règle : séparer la facturation de l'accès</h3>
+    <p><code>propriete.proprietaire_id</code> reste <strong>le titulaire</strong>, un seul par lot à la fois, index unique conservé. C'est le mandataire commun de l'indivision : celui qui est appelé, relancé, et qui vote. Une table légère rattache les autres détenteurs <em>sans aucun effet sur la facturation ni sur le vote</em>.</p>
+
+<pre><span class="k">CREATE TABLE</span> propriete_cotitulaire (
+    id           SERIAL PRIMARY KEY,
+    propriete_id INTEGER NOT NULL REFERENCES propriete(id) ON DELETE CASCADE,
+    personne_id  INTEGER NOT NULL REFERENCES personne(id)  ON DELETE CASCADE,
+    qualite      TEXT NOT NULL,   <span class="c">-- 'indivisaire' | 'usufruitier'</span>
+                                  <span class="c">-- 'nu_proprietaire' | 'conjoint'</span>
+    date_debut   DATE NOT NULL DEFAULT CURRENT_DATE,
+    date_fin     DATE,
+    UNIQUE (propriete_id, personne_id)
+);</pre>
+
+    <p>La dérivation du rôle <code>Owner</code> lit alors l'union titulaire ∪ co-titulaires actifs, bornée par les mêmes dates. Un co-titulaire obtient exactement le même périmètre de lecture que le titulaire sur ce lot et cette période — ce qui suffit, puisque <code>Owner</code> est déjà quasi entièrement en lecture.</p>
+
+    <h3>Pourquoi ne pas simplement lever l'index unique</h3>
+    <ul>
+      <li><code>cotisation(lot_id, proprietaire_id, annee)</code> adresse une cotisation à une personne. Ventiler entre indivisaires ferait éclater les appels, les relances, les paiements et le rapprochement bancaire.</li>
+      <li><strong><code>vote_resolution</code> porte <code>UNIQUE(resolution_id, personne_id)</code></strong> : le vote est attaché à une personne, pas à un lot. Deux indivisaires devenus deux lignes de <code>personne</code> voteraient deux fois pour un seul lot. C'est l'argument décisif.</li>
+      <li>Juridiquement, l'indivision désigne un mandataire commun. L'ASL n'a pas à ventiler entre indivisaires.</li>
+    </ul>
+
+    <h3>Ce que devient le type « couple »</h3>
+    <p><code>type_proprietaire = 'couple'</code> reste valable et suffisant quand un compte partagé convient : couple marié, une adresse email commune, <code>NomComplet</code> affiche déjà les deux noms. Le co-titulaire sert quand chacun a besoin de <strong>son propre compte</strong> — divorce, succession, SCI à plusieurs associés, démembrement. Les deux mécanismes coexistent sans se gêner.</p>
+
+    <div class="callout">
+      <span class="label">Limite assumée</span>
+      <p>L'usufruit et la nue-propriété obéissent à des règles de répartition de charges : l'usufruitier paie les charges courantes, le nu-propriétaire les gros travaux. <code>qualite</code> est <strong>informatif</strong> — il pilote l'accès, pas la facturation. Ventiler un jour relèvera d'un chantier « répartition de charges », distinct de celui-ci.</p>
+    </div>
+
+    <p>Coût sur l'existant : nul. Une table, une jointure dans la dérivation <code>Owner</code>. Les vingt-six usages de <code>ProprietaireId</code> répartis sur dix fichiers ne bougent pas.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="matrice">
+  <div class="sec-head"><span class="sec-num">06</span><h2>La matrice des modules</h2></div>
+  <p class="col">Quinze modules, quatre niveaux cumulatifs. <strong>Gestion</strong> contient <strong>Écriture</strong>, qui contient <strong>Lecture</strong>. Les quatre rôles marqués <span class="mono" style="color:var(--brass)">auto / délég</span> affichent deux valeurs : la première en ASL auto-gérée, la seconde en ASL déléguée.</p>
+
+  <div class="legend">
+    <span class="legend-item"><span class="lvl l0">·</span> Aucun accès</span>
+    <span class="legend-item"><span class="lvl l1">L</span> Lecture, export, impression</span>
+    <span class="legend-item"><span class="lvl l2">É</span> Écriture : créer, modifier</span>
+    <span class="legend-item"><span class="lvl l3">G</span> Gestion : + supprimer, paramétrer</span>
+  </div>
+
+  <div class="scroller">
+    <table>
+      <thead>
+        <tr>
+          <th class="rowhead">Module</th>
+          <th><span class="rolename">Admin</span></th>
+          <th><span class="rolename">Manager</span></th>
+          <th><span class="rolename">President</span><span class="dualtag">auto / délég</span></th>
+          <th><span class="rolename">Treasurer</span><span class="dualtag">auto / délég</span></th>
+          <th><span class="rolename">Secretary</span><span class="dualtag">auto / délég</span></th>
+          <th><span class="rolename">BoardMember</span></th>
+          <th><span class="rolename">Auditor</span></th>
+          <th><span class="rolename">Owner</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rowhead">Dashboard<small>Indicateurs de pilotage</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Lotissement<small>ASL, paramètres, relances</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="dual"><span class="lvl l2">É</span><span class="sep">/</span><span class="lvl l1">L</span></span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Lot<small>Lots, parcelles, transferts</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l1">L</span></span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Person<small>Propriétaires, coordonnées</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l1">L</span></span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="dual"><span class="lvl l2">É</span><span class="sep">/</span><span class="lvl l1">L</span></span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l2">É</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Committee<small>Comité, mandats</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l2">É</span></span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Contribution<small>Cotisations, appels, relances</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l1">L</span></span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l2">É</span></span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Treasury<small>Comptes, mouvements, rapprochements</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l1">L</span></span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l0">·</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Expense<small>Prestataires, contrats, factures</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l2">É</span></span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l0">·</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Accounting<small>Plan comptable, écritures, exercices</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="dual"><span class="lvl l2">É</span><span class="sep">/</span><span class="lvl l1">L</span></span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l0">·</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Budget<small>Budgets, lignes, reporting</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l1">L</span></span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l2">É</span></span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Assembly<small>AG, résolutions, votes, PV</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l2">É</span></span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Document<small>Documents, modèles</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="dual"><span class="lvl l3">G</span><span class="sep">/</span><span class="lvl l2">É</span></span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Communication<small>Messages, notifications, emails</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l1">L</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Task<small>Tâches, commentaires</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l2">É</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+        </tr>
+        <tr>
+          <td class="rowhead">Administration<small>Comptes, rôles, audit, sécurité</small></td>
+          <td><span class="lvl l3">G</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l1">L</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+          <td><span class="lvl l0">·</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout" style="margin-top: var(--s3)">
+    <span class="label">Trois lectures de la matrice qui méritent un mot</span>
+    <p><strong>BoardMember n'a aucun accès au module Person ni aux cotisations.</strong> C'est délibéré : un membre du comité a un droit de regard sur la gestion collective, pas un droit d'inspection sur les coordonnées et les impayés nominatifs de ses voisins. Il voit les montants agrégés par le budget et les listes de présence en AG.</p>
+    <p><strong>Treasurer reste en Gestion sur Treasury et Accounting dans les deux modes.</strong> Tenir les comptes est sa fonction statutaire ; la déléguer à un gestionnaire ne la lui retire pas.</p>
+    <p><strong>President conserve la Lecture sur Administration.</strong> Limitée aux affectations de rôles de ses propres ASL : savoir qui accède à son ASL fait partie de sa responsabilité.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="verbes">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Les actes engageants</h2></div>
+  <p class="col">Vingt et une permissions nommées, indépendantes du niveau de module. Détenir l'Écriture sur les cotisations permet de saisir ; cela ne permet pas d'émettre un appel ni d'envoyer une relance à cent propriétaires. <span class="tag-a">auto</span> signale un verbe accordé uniquement en ASL auto-gérée.</p>
+
+  <div class="scroller">
+    <table class="verbs">
+      <thead>
+        <tr>
+          <th class="rowhead">Permission</th>
+          <th>Admin</th><th>Manager</th><th>President</th><th>Treasurer</th><th>Secretary</th><th>BoardMember</th><th>Auditor</th><th>Owner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="rowhead"><code>lot.transfer</code><small>Changer le propriétaire d'un lot</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span> <span class="tag-a">auto</span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>contribution.generate</code><small>Générer les cotisations de l'année</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span> <span class="tag-a">auto</span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>contribution.call.issue</code><small>Émettre un appel de cotisation</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>contribution.reminder.send</code><small>Envoyer une relance</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>contribution.payment.record</code><small>Enregistrer un paiement</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>contribution.amount.override</code><small>Modifier un montant individuel</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>treasury.movement.import</code><small>Importer un relevé bancaire</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>treasury.movement.reconcile</code><small>Rapprocher un mouvement</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>expense.invoice.pay</code><small>Solder une facture fournisseur</small></td>
+          <td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>expense.contract.sign</code><small>Engager un contrat prestataire</small></td>
+          <td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>budget.approve</code><small>Approuver le budget</small></td>
+          <td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot"></span> <span class="tag-a">auto</span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>accounting.entry.post</code><small>Passer une écriture comptable</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>accounting.period.close</code><small>Clôturer l'exercice</small></td>
+          <td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot"></span> <span class="tag-a">auto</span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>assembly.convene</code><small>Convoquer une assemblée</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>assembly.vote.record</code><small>Consigner les votes</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>assembly.minutes.publish</code><small>Publier le procès-verbal</small></td>
+          <td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>document.publish.owner</code><small>Diffuser un document aux propriétaires</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>communication.bulk.send</code><small>Envoi groupé d'emails</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>person.data.export</code><small>Exporter des données personnelles</small></td>
+          <td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>admin.role.assign</code><small>Affecter un rôle à une personne</small></td>
+          <td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td></tr>
+        <tr><td class="rowhead"><code>admin.audit.read</code><small>Consulter le journal d'audit</small></td>
+          <td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot off"></span></td><td><span class="dot"></span></td><td><span class="dot off"></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="col" style="margin-top: var(--s3)"><code>admin.user.manage</code> et <code>admin.permission.edit</code> ne figurent pas dans ce tableau : ils appartiennent au seul <code>Admin</code> et ne sont jamais délégables. Les mettre dans la matrice éditable reviendrait à permettre à un Admin de se les retirer par mégarde et de verrouiller l'application.</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="schema">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Le schéma de base</h2></div>
+  <p class="col">Cinq tables nouvelles et une poignée de colonnes. Rien à détruire : <code>comite_membre</code> reste et garde son rôle de registre des mandats et des titres.</p>
+
+<pre><span class="c">-- ---------- Catalogue des rôles : fermé, seedé, non modifiable depuis l'UI</span>
+<span class="k">CREATE TABLE</span> role (
+    code            TEXT PRIMARY KEY,          <span class="c">-- 'Admin', 'Manager', 'President'...</span>
+    libelle_cle     TEXT NOT NULL,             <span class="c">-- clé i18n, ex. 'role.president'</span>
+    portee          TEXT NOT NULL,             <span class="c">-- 'global' | 'lotissement' | 'own'</span>
+    rang            SMALLINT NOT NULL,         <span class="c">-- ordre d'affichage</span>
+    assignable      BOOLEAN NOT NULL DEFAULT TRUE  <span class="c">-- Owner = FALSE (dérivé)</span>
+);
+
+<span class="c">-- ---------- Catalogue des permissions : fermé, seedé</span>
+<span class="k">CREATE TABLE</span> permission (
+    code            TEXT PRIMARY KEY,          <span class="c">-- 'module:Treasury' ou 'budget.approve'</span>
+    module          TEXT NOT NULL,             <span class="c">-- 'Treasury', 'Budget'...</span>
+    type_permission TEXT NOT NULL,             <span class="c">-- 'module' | 'action'</span>
+    libelle_cle     TEXT NOT NULL,
+    sensible        BOOLEAN NOT NULL DEFAULT FALSE  <span class="c">-- trace renforcée dans l'audit</span>
+);
+
+<span class="c">-- ---------- La matrice : seedée, ajustable par un Admin</span>
+<span class="k">CREATE TABLE</span> role_permission (
+    role_code       TEXT NOT NULL REFERENCES role(code) ON DELETE CASCADE,
+    permission_code TEXT NOT NULL REFERENCES permission(code) ON DELETE CASCADE,
+    mode_gestion    TEXT NOT NULL DEFAULT 'both',  <span class="c">-- 'both'|'autogeree'|'deleguee'</span>
+    niveau          SMALLINT NOT NULL DEFAULT 0,   <span class="c">-- 0..3 si module, 1 si action</span>
+    PRIMARY KEY (role_code, permission_code, mode_gestion)
+);
+
+<span class="c">-- ---------- Affectations : personne × ASL × rôle, historisées</span>
+<span class="k">CREATE TABLE</span> utilisateur_role (
+    id              SERIAL PRIMARY KEY,
+    personne_id     INTEGER NOT NULL REFERENCES personne(id) ON DELETE CASCADE,
+    role_code       TEXT    NOT NULL REFERENCES role(code),
+    lotissement_id  INTEGER REFERENCES lotissement(id) ON DELETE CASCADE,
+    date_debut      DATE NOT NULL DEFAULT CURRENT_DATE,
+    date_fin        DATE,
+    accorde_par_id  INTEGER REFERENCES personne(id),
+    date_creation   TIMESTAMP NOT NULL DEFAULT NOW(),
+    <span class="c">-- Admin est global, tous les autres sont attachés à une ASL</span>
+    CONSTRAINT role_portee_coherente CHECK (
+        (role_code =  'Admin' AND lotissement_id IS NULL) OR
+        (role_code &lt;&gt; 'Admin' AND lotissement_id IS NOT NULL)
+    )
+);
+
+<span class="c">-- Un même rôle ne peut être affecté qu'une fois activement sur la même ASL</span>
+<span class="k">CREATE UNIQUE INDEX</span> utilisateur_role_actif_unique
+    ON utilisateur_role (personne_id, role_code, COALESCE(lotissement_id, 0))
+    WHERE date_fin IS NULL;
+
+<span class="c">-- ---------- Co-détenteurs : accès seulement, jamais facturation ni vote (§05)</span>
+<span class="k">CREATE TABLE</span> propriete_cotitulaire (
+    id              SERIAL PRIMARY KEY,
+    propriete_id    INTEGER NOT NULL REFERENCES propriete(id) ON DELETE CASCADE,
+    personne_id     INTEGER NOT NULL REFERENCES personne(id)  ON DELETE CASCADE,
+    qualite         TEXT NOT NULL,   <span class="c">-- 'indivisaire'|'usufruitier'|'nu_proprietaire'|'conjoint'</span>
+    date_debut      DATE NOT NULL DEFAULT CURRENT_DATE,
+    date_fin        DATE,
+    UNIQUE (propriete_id, personne_id)
+);
+
+<span class="c">-- ---------- Colonnes ajoutées aux tables existantes</span>
+<span class="k">ALTER TABLE</span> lotissement ADD COLUMN mode_gestion TEXT NOT NULL DEFAULT 'autogeree';
+
+<span class="k">ALTER TABLE</span> personne ADD COLUMN compte_actif      BOOLEAN NOT NULL DEFAULT FALSE;
+<span class="k">ALTER TABLE</span> personne ADD COLUMN doit_changer_mdp  BOOLEAN NOT NULL DEFAULT TRUE;
+<span class="k">ALTER TABLE</span> personne ADD COLUMN echecs_connexion  SMALLINT NOT NULL DEFAULT 0;
+<span class="k">ALTER TABLE</span> personne ADD COLUMN verrouille_jusqua TIMESTAMP;
+
+<span class="c">-- Le login devient une vraie clé, mais seulement pour qui a un compte</span>
+<span class="k">CREATE UNIQUE INDEX</span> personne_login_unique
+    ON personne (lower(login)) WHERE compte_actif;
+
+<span class="c">-- Traçabilité de l'approbation budgétaire, absente aujourd'hui</span>
+<span class="k">ALTER TABLE</span> budget ADD COLUMN approuve_par_id INTEGER REFERENCES personne(id);</pre>
+
+  <div class="callout">
+    <span class="label">Deux nettoyages à faire au passage</span>
+    <p><code>LotRepository</code> fabrique aujourd'hui un login factice <code>nomprenom_&lt;guid&gt;</code> à chaque création de propriétaire. Avec <code>compte_actif</code>, ces lignes cessent d'être des comptes — mais autant cesser de générer ces logins, qui n'ont plus d'utilité.</p>
+    <p><code>personne.est_admin</code> devient redondant avec <code>utilisateur_role</code>. À conserver le temps de la migration, puis à retirer, sous peine d'avoir deux sources de vérité qui divergeront.</p>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="code">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Où cela s'applique dans le code</h2></div>
+  <p class="col">Sept points d'accroche. Les deux premiers sont neufs ; les cinq suivants s'insèrent dans du code existant, dont plusieurs endroits qui semblent avoir été écrits en prévision de ce jour.</p>
+
+  <ol class="steps">
+    <li><strong>AuthenticationService</strong><span>Écran de connexion au lancement, vérification Argon2id, incrément de <code>echecs_connexion</code>, verrouillage temporaire, écriture systématique dans <code>log_connexion</code> — succès comme échecs. Réinitialisation par jeton à usage unique dans <code>token_securite</code>.</span></li>
+
+    <li><strong>CurrentUserService</strong><span>Singleton enregistré à côté de <code>LotissementSessionService</code>. Détient la personne connectée, ses affectations, et les permissions effectives déjà résolues par ASL — la matrice se lit une fois à la connexion, pas à chaque clic. Expose <code>Can(code, lotissementId)</code> et <code>Level(module, lotissementId)</code>.</span></li>
+
+    <li><strong>Sélecteur d'ASL</strong><span><code>LotissementSelectorViewModel</code> ne liste que les ASL autorisées, et <code>LotissementSessionService.SetCurrent</code> refuse une ASL hors périmètre. C'est la première barrière, celle qui rend toutes les autres cohérentes.</span></li>
+
+    <li><strong>Filtrage du menu</strong><span><code>MainViewModel</code> appelle déjà <code>Menu.ApplyAvailablePages(_pageTypes.Keys.ToHashSet())</code>. Il suffit d'intersecter cet ensemble avec les pages autorisées : la mécanique de repli des sections vides fonctionne déjà.</span></li>
+
+    <li><strong>Commandes des ViewModels</strong><span>Les <code>[RelayCommand]</code> reçoivent un <code>CanExecute</code> adossé aux permissions, et <code>ViewModelBase</code> porte des propriétés observables (<code>CanEdit</code>, <code>CanDelete</code>, <code>CanApprove</code>…) recalculées au changement d'ASL. Le bouton reste visible et grisé, avec une infobulle nommant le rôle requis.</span></li>
+
+    <li><strong>Repositories</strong><span>Filtrage par ASL autorisées au niveau des requêtes, pas des écrans : <code>WHERE lotissement_id = ANY(@AslAutorisees)</code>. C'est le seul endroit où l'oubli d'un garde-fou ne se voit pas à l'œil nu — donc celui qui mérite des tests.</span></li>
+
+    <li><strong>Audit</strong><span>Appeler enfin <code>SetUtilisateurAsync</code> à l'ouverture de chaque connexion, et poser des déclencheurs PostgreSQL alimentant <code>journal_audit</code> sur les tables sensibles. Sans identité en session, l'audit ne vaut rien ; avec elle, il devient la contrepartie du choix « simple permission, pas de circuit de validation ».</span></li>
+  </ol>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="session">
+  <div class="sec-head"><span class="sec-num">10</span><h2>La durée de session</h2></div>
+  <div class="col">
+    <p>Sans serveur, la session vit en mémoire dans <code>CurrentUserService</code> : fermer l'application la termine. Restent quatre réglages, et deux garde-fous qui vont avec.</p>
+
+    <h3>Inactivité : verrouiller à 20 minutes, ne pas déconnecter</h3>
+    <p>Un voile opaque sur la fenêtre, l'état de l'application intégralement préservé, ressaisie du mot de passe pour reprendre. La distinction entre verrouiller et déconnecter n'est pas cosmétique : un gestionnaire qui perd une facture à moitié saisie parce qu'il est allé déjeuner désactivera la fonction ou partagera son mot de passe. Un verrouillage qui préserve le travail est accepté ; une déconnexion qui le jette ne l'est pas.</p>
+    <p>Détection de l'activité : un <code>DispatcherTimer</code> remis à zéro par des gestionnaires <code>PointerMoved</code> et <code>KeyDown</code> posés en <strong>tunnel</strong> sur le <code>TopLevel</code>, afin de capter l'événement avant qu'un contrôle ne le consomme. Avalonia 12.1 le permet sans hook natif.</p>
+
+    <h3>Plafond absolu : 12 heures, puis déconnexion réelle</h3>
+    <p>Le filet pour le poste laissé allumé. Passé ce délai on ne verrouille plus, on déconnecte : l'état non enregistré est perdu, mais après douze heures il n'y a plus rien de sensé à préserver.</p>
+
+    <h3>« Rester connecté » entre deux lancements : non</h3>
+    <p>Cela supposerait un jeton persistant sur disque, déposé à côté d'une chaîne de connexion déjà lisible en clair. Une surface d'attaque supplémentaire pour économiser cinq secondes par jour. Connexion à chaque lancement.</p>
+
+    <h3>Ré-authentification par acte engageant : non, sauf trois</h3>
+    <p>Redemander le mot de passe avant chaque relance rendrait l'outil pénible et pousserait mécaniquement aux mots de passe faibles. La bonne contrepartie d'un verbe métier est une <strong>confirmation nommée et chiffrée</strong> — « Émettre 87 appels pour 43 200 € sur l'ASL Les Charmilles ? » — doublée de la trace d'audit. <code>IDialogService</code> sait déjà produire exactement cela.</p>
+    <p>Les trois exceptions où le mot de passe est redemandé : changement de son propre mot de passe, <code>admin.role.assign</code>, <code>admin.user.manage</code>. Ce sont les actes qui modifient <em>qui peut faire quoi</em>.</p>
+
+    <h3>Les deux garde-fous à fixer en même temps</h3>
+    <ul>
+      <li><strong>Échecs de connexion</strong> — cinq échecs déclenchent un verrouillage de quinze minutes via <code>verrouille_jusqua</code>, doublé à chaque série suivante. Le compteur <code>echecs_connexion</code> retombe à zéro à la première réussite. Chaque tentative, réussie ou non, part dans <code>log_connexion</code>.</li>
+      <li><strong>Fraîcheur des droits</strong> — les permissions sont résolues à la connexion et à chaque changement d'ASL. Conséquence à écrire noir sur blanc : <strong>une fin de mandat ne prend effet qu'à la connexion suivante</strong>. Pour révoquer quelqu'un immédiatement, l'Admin désactive le compte — à condition que le déverrouillage revérifie <code>compte_actif</code> en base, et pas seulement le mot de passe. C'est ce qui borne le délai de révocation réel au délai d'inactivité.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="migration">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Migration et amorçage</h2></div>
+  <div class="col">
+    <p>La base contient déjà des personnes, des membres de comité et des ASL. La bascule doit être silencieuse pour les données et explicite pour les comptes.</p>
+
+    <h3>Reprise des rôles existants</h3>
+    <p><code>comite_membre</code> se convertit directement en affectations : <code>president</code> et <code>co_president</code> deviennent <code>President</code>, <code>caissier</code> devient <code>Treasurer</code>, en reprenant <code>date_debut_mandat</code> et <code>date_fin_mandat</code>. Les <code>personne.est_admin = TRUE</code> deviennent une affectation <code>Admin</code> globale.</p>
+
+    <h3>Aucun compte par défaut</h3>
+    <p>Pas de mot de passe initial connu, jamais. Au premier lancement, si aucun compte <code>Admin</code> actif n'existe, l'application ouvre un écran de création du premier administrateur. Le mot de passe est choisi sur place, et l'amorçage se referme dès qu'un Admin existe.</p>
+
+    <h3>Le mode de gestion à renseigner</h3>
+    <p><code>mode_gestion</code> vaut <code>autogeree</code> par défaut — le cas le plus fréquent et le moins restrictif pour les élus. Chaque ASL déléguée devra être basculée à la main. Une bascule mal faite ne bloque personne : elle donne seulement plus de droits aux élus qu'il n'en fallait.</p>
+
+    <h3>Ordre de déploiement suggéré</h3>
+    <p>Authentification et journalisation d'abord, sans aucun droit appliqué : l'application connaît qui l'utilise et l'audit devient exploitable, mais rien ne change pour personne. Le filtrage par ASL ensuite, puis le menu, puis les commandes. Chaque étape est observable avant la suivante, et une régression de droits reste réversible sans reprise de données.</p>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="limites">
+  <div class="sec-head"><span class="sec-num">12</span><h2>Ce que ce système ne protège pas</h2></div>
+  <div class="col">
+    <div class="callout danger">
+      <span class="label">À dire clairement, et à écrire dans la documentation</span>
+      <p>Resido est un client lourd qui se connecte directement à PostgreSQL, avec la chaîne de connexion en clair dans <code>appsettings.json</code>. En phase 1, toutes les vérifications vivent en C#. <strong>N'importe quel utilisateur peut ouvrir ce fichier, lancer un client PostgreSQL et contourner l'intégralité de ce document.</strong></p>
+      <p>Ce n'est pas un défaut du modèle de rôles : c'est la limite de l'architecture actuelle. Le modèle décrit ici est un cloisonnement fonctionnel et une base d'audit, pas une barrière contre un acte volontaire.</p>
+    </div>
+
+    <h3>Trois mesures qui réduisent l'exposition sans refonte</h3>
+    <ul>
+      <li><strong>Sortir le mot de passe du fichier</strong> — variable d'environnement ou chiffrement DPAPI par machine. Ne rend rien étanche, mais retire le mot de passe d'un fichier lisible, versionné et sauvegardé.</li>
+      <li><strong>Restreindre le rôle PostgreSQL applicatif</strong> — pas de superutilisateur, pas de DDL, pas de <code>DROP</code>. La connexion actuelle utilise un compte qui peut probablement tout faire.</li>
+      <li><strong>Activer SSL</strong> — la chaîne porte aujourd'hui <code>SSL Mode=Disable</code>. Tolérable en local, inacceptable dès que la base n'est plus sur la même machine.</li>
+    </ul>
+
+    <h3>Le vrai correctif</h3>
+    <p>C'est l'API. Elle deviendra de toute façon nécessaire pour le portail propriétaires, et elle est le seul moyen de garantir que le périmètre d'un propriétaire — ses lots, sa période — n'est pas contournable. Concevoir dès maintenant <code>CurrentUserService</code> et le filtrage des repositories comme une couche déplaçable évite d'avoir à réécrire ce travail : les mêmes règles remonteront d'un cran, du client vers le serveur.</p>
+
+    <h3>Une note RGPD</h3>
+    <p>Le module <code>Person</code> et le journal <code>log_email</code> contiennent des données personnelles de tiers. Le choix de priver <code>BoardMember</code> de ce module, de borner <code>Owner</code> à sa période de détention et d'isoler <code>person.data.export</code> comme un acte tracé relève directement du principe de minimisation. Ce sont des décisions à assumer devant les propriétaires, pas seulement des lignes de matrice.</p>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

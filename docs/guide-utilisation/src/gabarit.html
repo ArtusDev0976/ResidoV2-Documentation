@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resido — {{TITRE}}</title>
+<script>
+// Appliquer avant le premier rendu, y compris depuis un fichier local.
+(function () {
+  var app = new URLSearchParams(location.search).get('appTheme');
+  window.residoAppTheme = app === 'dark' ? 'dark' : app === 'light' ? 'light' :
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var theme = 'app';
+  try { theme = localStorage.getItem('resido-doc-theme') || 'app'; } catch (e) {}
+  document.documentElement.dataset.theme = theme === 'light' || theme === 'dark' ? theme : window.residoAppTheme;
+})();
+</script>
+
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Resido — Guide d'utilisation
+   Palette dérivée de l'application : indigo d'accent, pastilles
+   de statut vert / ambre / rouge, neutres biaisés vers l'indigo.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* Fond clair — palette complète */
+  --ground:      #F6F7FA;
+  --surface:     #FFFFFF;
+  --surface-alt: #EDEFF5;
+  --ink:         #1A1D28;
+  --ink-soft:    #4A506A;
+  --ink-faint:   #626880;
+  --rule:        #D9DDE8;
+  --rule-strong: #BFC5D6;
+  --accent:      #5B4FE0;
+  --accent-ink:  #4438C4;
+  --accent-wash: #EDEBFC;
+  --ok:          #1A6E48;
+  --ok-wash:     #E3F3EB;
+  --warn:        #8A5A0A;
+  --warn-wash:   #F9EFDC;
+  --alert:       #B93B36;
+  --alert-wash:  #FBE7E6;
+  --shadow:      0 1px 2px rgba(26,29,40,.06), 0 8px 24px -12px rgba(26,29,40,.18);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans:  system-ui, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono:  ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+  --rail: 17.5rem;
+  --rail-collapsed: 3.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #131620;
+    --surface:     #1B1F2C;
+    --surface-alt: #232838;
+    --ink:         #E8EAF2;
+    --ink-soft:    #A6ACC2;
+    --ink-faint:   #868DA6;
+    --rule:        #2C3244;
+    --rule-strong: #3D4459;
+    --accent:      #9A90FF;
+    --accent-ink:  #B6AEFF;
+    --accent-wash: #23223F;
+    --ok:          #56C08C;
+    --ok-wash:     #16301F;
+    --warn:        #DFA33E;
+    --warn-wash:   #33260F;
+    --alert:       #E8736C;
+    --alert-wash:  #341A19;
+    --shadow:      0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:      #131620;
+  --surface:     #1B1F2C;
+  --surface-alt: #232838;
+  --ink:         #E8EAF2;
+  --ink-soft:    #A6ACC2;
+  --ink-faint:   #868DA6;
+  --rule:        #2C3244;
+  --rule-strong: #3D4459;
+  --accent:      #9A90FF;
+  --accent-ink:  #B6AEFF;
+  --accent-wash: #23223F;
+  --ok:          #56C08C;
+  --ok-wash:     #16301F;
+  --warn:        #DFA33E;
+  --warn-wash:   #33260F;
+  --alert:       #E8736C;
+  --alert-wash:  #341A19;
+  --shadow:      0 1px 2px rgba(0,0,0,.4), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Trame générale ─────────────────────────────────────────── */
+
+.shell { display: flex; align-items: flex-start; }
+
+/* ── Rail de sommaire — écho au menu latéral de l'application ── */
+
+.rail {
+  position: sticky;
+  top: 0;
+  flex: 0 0 var(--rail);
+  width: var(--rail);
+  height: 100vh;
+  /* Colonne : l'en-tête reste fixe, seul le sommaire défile. */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 2rem 1.25rem 0;
+  background: var(--surface);
+  border-right: 1px solid var(--rule);
+  transition: flex-basis .24s ease, width .24s ease, padding .24s ease;
+}
+.rail-brand,
+.rail-stub { flex: 0 0 auto; }
+
+.rail-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.rail-id {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  min-width: 0;
+}
+.rail-id b {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.rail-id span {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+/* Bouton de repli — reprend le geste du menu de l'application */
+.rail-toggle {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color .12s ease, color .12s ease;
+}
+.rail-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.rail-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rail-toggle .bars,
+.rail-toggle .bars::before,
+.rail-toggle .bars::after {
+  display: block;
+  width: 15px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.rail-toggle .bars { position: relative; }
+.rail-toggle .bars::before,
+.rail-toggle .bars::after { content: ""; position: absolute; left: 0; }
+.rail-toggle .bars::before { top: -5px; }
+.rail-toggle .bars::after  { top: 5px; }
+
+/* Étiquette verticale, révélée une fois le rail replié */
+.rail-stub {
+  display: none;
+  writing-mode: vertical-rl;
+  margin: 0 auto;
+  font-size: .68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: var(--ink-faint);
+  user-select: none;
+}
+
+/* Libellé réservé aux lecteurs d'écran */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Rail replié ─────────────────────────────────────────────── */
+body.rail-collapsed { --rail: var(--rail-collapsed); }
+body.rail-collapsed .rail { padding-left: .6rem; padding-right: .6rem; }
+body.rail-collapsed .rail-id,
+body.rail-collapsed .rail nav { display: none; }
+body.rail-collapsed .rail-brand {
+  justify-content: center;
+  padding-bottom: 0;
+  margin-bottom: 1.25rem;
+  border-bottom: none;
+}
+body.rail-collapsed .rail-stub { display: block; }
+
+.rail nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  padding-bottom: 2.5rem;
+}
+
+.rail .group {
+  margin: 1.4rem 0 .5rem;
+  font-size: .68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--ink-faint);
+}
+.rail .group:first-child { margin-top: 0; }
+
+.rail a {
+  position: relative;
+  display: flex;
+  gap: .7rem;
+  align-items: baseline;
+  padding: .4rem .6rem;
+  border-radius: .3rem;
+  color: var(--ink-soft);
+  font-size: .9rem;
+  text-decoration: none;
+  transition: background .12s ease, color .12s ease;
+}
+.rail a:hover { background: var(--surface-alt); color: var(--ink); }
+.rail a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Chapitre en cours de lecture — même marqueur que l'élément sélectionné
+   dans le menu de l'application : barre indigo à gauche et fond teinté. */
+.rail a.is-current {
+  background: var(--accent-wash);
+  color: var(--ink);
+  font-weight: 600;
+}
+.rail a.is-current::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .25rem;
+  bottom: .25rem;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.rail a.is-current .num { color: var(--accent); }
+
+/* Sous-menu : les sections du chapitre en cours de lecture. */
+.rail .item { display: flex; flex-direction: column; }
+.rail .sub {
+  display: none;
+  flex-direction: column;
+  gap: .05rem;
+  margin: .2rem 0 .45rem .95rem;
+  padding-left: .8rem;
+  border-left: 1px solid var(--rule);
+}
+.rail .item.is-open .sub { display: flex; }
+.rail .sub a {
+  padding: .25rem .5rem;
+  font-size: .82rem;
+  line-height: 1.35;
+  color: var(--ink-faint);
+}
+.rail .sub a:hover { background: var(--surface-alt); color: var(--ink); }
+.rail .sub a.is-here {
+  background: transparent;
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.rail a .num {
+  flex: 0 0 1.35rem;
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Colonne de contenu ─────────────────────────────────────── */
+
+.page {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 clamp(1.25rem, 4vw, 4.5rem) 8rem;
+}
+.wrap { max-width: 60rem; margin: 0 auto; }
+.prose { max-width: 40rem; }
+
+/* ── Ouverture ──────────────────────────────────────────────── */
+
+.hero {
+  padding: clamp(3.5rem, 9vw, 7rem) 0 3rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 3.5rem;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--accent);
+  margin: 0 0 1.1rem;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 4.1rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin: 0 0 1.25rem;
+}
+.hero .lede {
+  max-width: 36rem;
+  font-size: 1.14rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.fact dt {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--ink-faint);
+  margin-bottom: .3rem;
+}
+.fact dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Titres de section ──────────────────────────────────────── */
+
+.chapter { scroll-margin-top: 2rem; padding-top: 3.5rem; }
+
+.chapter-head {
+  display: flex;
+  gap: 1.1rem;
+  align-items: baseline;
+  padding-bottom: .9rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--ink);
+}
+.chapter-head .n {
+  font-family: var(--mono);
+  font-size: .95rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  padding-top: .35rem;
+}
+.chapter-head h2 {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -.018em;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin: 0;
+}
+.chapter-head .loc {
+  font-family: var(--mono);
+  font-size: .74rem;
+  color: var(--ink-faint);
+  text-align: right;
+  white-space: nowrap;
+  padding-top: .5rem;
+}
+
+h3 {
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  margin: 3rem 0 .9rem;
+  text-wrap: balance;
+}
+h4 {
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--ink-faint);
+  margin: 2.25rem 0 .75rem;
+}
+
+p { margin: 0 0 1.1rem; }
+a { color: var(--accent-ink); }
+
+strong { font-weight: 650; }
+
+code {
+  font-family: var(--mono);
+  font-size: .875em;
+  padding: .12em .4em;
+  border-radius: .25rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--rule);
+  /* Un chemin ou un identifiant long est insecable : sans cela il deborde
+     de sa colonne sur les petits ecrans. */
+  overflow-wrap: anywhere;
+}
+
+/* Bloc de code : extrait de configuration, commande. Defile seul si large. */
+pre.code {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  max-width: 42rem;
+  overflow-x: auto;
+  border-radius: .4rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--rule-strong);
+  font-size: .84rem;
+  line-height: 1.6;
+}
+pre.code code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  white-space: pre;
+}
+
+/* ── Séquence d'étapes — règle graduée verticale ────────────── */
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 1.75rem 0 2rem;
+  padding: 0 0 0 3.25rem;
+  border-left: 1px solid var(--rule-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 42rem;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: -3.25rem;
+  top: -.1rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  transform: translateX(-.85rem);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+}
+.steps li > :first-child { margin-top: 0; }
+.steps li > :last-child { margin-bottom: 0; }
+.steps .t { display: block; font-weight: 650; margin-bottom: .2rem; }
+
+/* Sous-listes classiques */
+ul.plain { margin: 0 0 1.1rem; padding-left: 1.15rem; }
+ul.plain li { margin-bottom: .4rem; }
+ul.plain li::marker { color: var(--ink-faint); }
+
+/* ── Encarts ────────────────────────────────────────────────── */
+
+.note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .35rem 1rem;
+  margin: 1.75rem 0;
+  padding: 1.1rem 1.35rem;
+  max-width: 42rem;
+  border-radius: .4rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink-faint);
+}
+.note .label {
+  grid-column: 1 / -1;
+  font-family: var(--mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--ink-faint);
+}
+.note p { grid-column: 1 / -1; margin: 0; font-size: .95rem; }
+.note.blocking { border-left-color: var(--alert); background: var(--alert-wash); }
+.note.blocking .label { color: var(--alert); }
+.note.tip { border-left-color: var(--accent); background: var(--accent-wash); }
+.note.tip .label { color: var(--accent-ink); }
+
+/* ── Tableaux ───────────────────────────────────────────────── */
+
+.table-scroll { overflow-x: auto; margin: 1.75rem 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+thead th {
+  text-align: left;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  color: var(--ink-faint);
+  padding: 0 1rem .6rem 0;
+  border-bottom: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+tbody td {
+  padding: .7rem 1rem .7rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+td code { white-space: nowrap; }
+.num-col { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Pastilles de statut — mêmes codes que l'application */
+.chip {
+  display: inline-block;
+  padding: .13em .6em;
+  border-radius: 1rem;
+  font-size: .74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chip.n { background: var(--surface-alt); color: var(--ink-soft); border: 1px solid var(--rule); }
+.chip.o { background: var(--ok-wash);    color: var(--ok);       border: 1px solid var(--ok); }
+.chip.w { background: var(--warn-wash);  color: var(--warn);     border: 1px solid var(--warn); }
+.chip.a { background: var(--alert-wash); color: var(--alert);    border: 1px solid var(--alert); }
+
+/* ── Figures : diagrammes et captures ───────────────────────── */
+
+figure { margin: 2.25rem 0; }
+
+figure.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  color: var(--ink-soft);
+}
+
+/* Les diagrammes portent leurs couleurs sémantiques en littéral (lisibles sur
+   fond clair) ; ces règles les repassent par les tokens pour que le contraste
+   tienne aussi sur fond sombre. Une règle CSS l'emporte sur un attribut de
+   présentation SVG. */
+figure.diagram svg [stroke="#5B4FE0"] { stroke: var(--accent); }
+figure.diagram svg [fill="#5B4FE0"]   { fill:   var(--accent); }
+figure.diagram svg [stroke="#1F7F53"] { stroke: var(--ok); }
+figure.diagram svg [fill="#1F7F53"]   { fill:   var(--ok); }
+figure.diagram svg [stroke="#B93B36"] { stroke: var(--alert); }
+figure.diagram svg [fill="#B93B36"]   { fill:   var(--alert); }
+figure.diagram svg [stroke="#A46B0C"] { stroke: var(--warn); }
+figure.diagram svg [fill="#A46B0C"]   { fill:   var(--warn); }
+.diagram-frame {
+  padding: 1.75rem 1.5rem;
+  border-radius: .5rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  overflow-x: auto;
+}
+
+figure.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .4rem;
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow);
+}
+
+figcaption {
+  margin-top: .85rem;
+  padding-left: .9rem;
+  border-left: 2px solid var(--accent);
+  font-size: .86rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 44rem;
+}
+figcaption b { color: var(--ink); font-weight: 650; }
+
+/* ── Renvoi de fin de chapitre ──────────────────────────────── */
+
+/* La navigation entre chapitres passe uniquement par le sommaire latéral. */
+
+footer.doc {
+  margin-top: 6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+  font-size: .85rem;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 60rem) {
+  .rail {
+    position: static;
+    width: 100%;
+    flex-basis: auto;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  /* En colonne, « flex-start » dimensionnerait rail et contenu sur leur
+     contenu et non sur la largeur disponible : ils pourraient deborder. */
+  .shell { flex-direction: column; align-items: stretch; }
+  /* Le chemin de menu est en « nowrap » : sous cette largeur il passe a la
+     ligne plutot que de pousser l'en-tete hors de l'ecran. */
+  .chapter-head { flex-wrap: wrap; }
+  .chapter-head .loc {
+    flex: 0 0 100%;
+    white-space: normal;
+    text-align: left;
+    padding-top: .35rem;
+  }
+  .rail { overflow: visible; padding: 2rem 1.25rem; }
+  .rail nav { flex: 0 0 auto; overflow: visible; padding-bottom: 0; }
+  .rail nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .1rem 1rem; }
+  .rail .group { grid-column: 1 / -1; }
+  /* Replié en écran étroit : la barre garde son identité, seul le sommaire disparaît. */
+  body.rail-collapsed .rail { padding: 1.5rem 1.25rem; }
+  body.rail-collapsed .rail-id { display: flex; }
+  body.rail-collapsed .rail-brand { justify-content: space-between; margin-bottom: 0; }
+  body.rail-collapsed .rail-stub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+
+<style>
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+.doc-tools { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end;
+  width:100%; min-width:0; gap:1rem; padding:1rem; margin-bottom:2rem;
+  background:var(--surface); border:1px solid var(--rule); border-radius:.6rem; }
+.doc-tools label { display:grid; min-width:0; gap:.3rem; font-size:.85rem; color:var(--ink-soft); }
+.doc-tools input, .doc-tools select { font:inherit; padding:.55rem .65rem; max-width:100%;
+  color:var(--ink); background:var(--surface-alt); border:1px solid var(--rule-strong); border-radius:.3rem; }
+.doc-tools input { width:100%; min-width:0; }
+.doc-tools #searchCount { grid-column:1 / -1; }
+.doc-tools #searchCount:empty { display:none; }
+.doc-tools button { font:inherit; cursor:pointer; padding:.5rem; border:1px solid var(--rule);
+  background:var(--surface-alt); color:var(--ink); border-radius:.3rem; }
+.doc-tools button:focus-visible, .theme-switch:focus-visible, .doc-tools select:focus-visible, .doc-tools input:focus-visible,
+a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.theme-control { display:flex; align-items:center; justify-content:space-between; gap:.4rem;
+  font-size:.78rem; color:var(--ink-soft); }
+.rail-theme { flex:0 0 auto; margin-top:auto; padding:.5rem 0; border-top:1px solid var(--rule); }
+.theme-switch-row { display:flex; align-items:center; gap:.4rem; min-height:1.5rem; }
+.theme-switch { position:relative; flex:0 0 auto; width:2.25rem; height:1.125rem; padding:0;
+  cursor:pointer; border:1px solid var(--rule-strong); border-radius:2rem; background:var(--surface-alt); }
+.theme-switch::before { content:""; position:absolute; inset:-.25rem 0; }
+.theme-switch[aria-checked="true"] { background:var(--accent); border-color:var(--accent); }
+.theme-switch-thumb { display:block; position:absolute; top:.125rem; left:.125rem;
+  width:.75rem; height:.75rem; border-radius:50%; background:var(--ink); transition:transform .18s ease; }
+.theme-switch[aria-checked="true"] .theme-switch-thumb { transform:translateX(1.125rem); background:var(--ground); }
+.theme-state { font-size:.8rem; color:var(--ink-faint); }
+@media (min-width:60.01rem) {
+  body.rail-collapsed .rail-theme .theme-label,
+  body.rail-collapsed .rail-theme .theme-caption,
+  body.rail-collapsed .rail-theme .theme-state { display:none; }
+  body.rail-collapsed .rail-theme { justify-content:center; }
+  body.rail-collapsed .theme-switch-row { justify-content:center; gap:0; }
+  body.rail-collapsed .theme-switch { width:2rem; }
+  body.rail-collapsed .theme-switch[aria-checked="true"] .theme-switch-thumb { transform:translateX(.875rem); }
+}
+@media (max-width:36rem) {
+  .doc-tools { grid-template-columns:minmax(0,1fr); }
+  .doc-tools #clearSearch { justify-self:start; }
+}
+@media (prefers-reduced-motion: reduce) { .theme-switch-thumb { transition:none; } }
+.capture-link { display:block; width:100%; padding:0; border:0; background:transparent; cursor:zoom-in; }
+.capture-link:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+body.capture-zoom-open { overflow:hidden; }
+.capture-zoom { width:max-content; max-width:96vw; max-height:95vh; max-height:95dvh; overflow:auto;
+  padding:1rem; color:var(--ink); background:var(--surface); border:1px solid var(--rule-strong);
+  border-radius:.75rem; box-shadow:var(--shadow); }
+.capture-zoom::backdrop { background:rgba(0,0,0,.78); }
+.capture-zoom img { display:block; max-width:100%; width:auto; height:auto; background:var(--surface-alt); }
+.capture-zoom.actual { width:96vw; }
+.capture-zoom.actual img { max-width:none; }
+.capture-zoom .dialog-tools { display:flex; justify-content:flex-end; gap:.75rem; position:sticky;
+  top:0; left:0; z-index:1; background:var(--surface); padding:.5rem; }
+.capture-zoom button { padding:.4rem .8rem; border:1px solid var(--rule-strong); border-radius:.35rem;
+  font:inherit; background:var(--surface-alt); color:var(--ink); cursor:pointer; }
+.capture-zoom button[aria-pressed="true"] { background:var(--accent-wash); border-color:var(--accent); }
+.capture-zoom button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.capture-dark, [data-theme="dark"] .capture-light { display:none; }
+[data-theme="dark"] .capture-dark { display:block; }
+[hidden] { display:none !important; }
+.offline-note { font-size:.9rem; color:var(--ink-soft); }
+.skip { position:absolute; left:1rem; top:-5rem; z-index:20; background:var(--surface); padding:1rem; }
+.skip:focus { top:1rem; }
+@media print { .doc-tools,.skip,.capture-zoom {display:none !important} .chapter[hidden] {display:block !important} }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<div class="shell">
+
+<!-- ══ Rail de sommaire ══════════════════════════════════════ -->
+<aside class="rail">
+  <div class="rail-brand">
+    <div class="rail-id">
+      <b>Resido</b>
+      <span>{{TITRE}}</span>
+    </div>
+    <button class="rail-toggle" id="railToggle" type="button"
+            aria-expanded="true" aria-controls="railNav" title="Réduire le sommaire">
+      <span class="bars" aria-hidden="true"></span>
+      <span class="sr">Réduire le sommaire</span>
+    </button>
+  </div>
+  <span class="rail-stub" aria-hidden="true">Sommaire</span>
+  <nav id="railNav">
+{{SOMMAIRE}}
+  </nav>
+  <div class="theme-control rail-theme" aria-label="Affichage de la documentation">
+    <span class="theme-label">Thème</span>
+    <div class="theme-switch-row">
+      <span class="theme-caption">Clair</span>
+      <button id="docTheme" class="theme-switch" type="button" role="switch"
+              aria-checked="false" aria-label="Thème sombre de la documentation" aria-describedby="docThemeState">
+        <span class="theme-switch-thumb" aria-hidden="true"></span>
+      </button>
+      <span class="theme-caption">Sombre</span>
+    </div>
+    <span id="docThemeState" class="theme-state sr" aria-live="polite"></span>
+  </div>
+</aside>
+
+<!-- ══ Contenu ═══════════════════════════════════════════════ -->
+<main class="page" id="contenu">
+<div class="wrap">
+
+<header class="hero">
+  <p class="eyebrow">Gestion de lotissement &amp; ASL</p>
+  <h1>{{TITRE}}</h1>
+  <p class="lede">
+    {{DESCRIPTION}}
+  </p>
+  <dl class="facts">
+    <div class="fact"><dt>Application</dt><dd>Bureau Windows</dd></div>
+    <div class="fact"><dt>Base de données</dt><dd>PostgreSQL</dd></div>
+    <div class="fact"><dt>Chapitres</dt><dd>{{NOMBRE}}</dd></div>
+    <div class="fact"><dt>Multi-lotissement</dt><dd>Oui</dd></div>
+  </dl>
+</header>
+
+<div class="doc-tools" role="region" aria-label="Options de documentation">
+  <label>Rechercher dans ce guide
+    <input id="docSearch" type="search" placeholder="Ex. : paiement, mot de passe…" aria-describedby="searchCount">
+  </label>
+  <button id="clearSearch" type="button">Effacer la recherche</button>
+  <span id="searchCount" role="status" aria-live="polite"></span>
+</div>
+<p class="offline-note">Aide en français publiée sur GitHub Pages. Une copie téléchargée reste consultable hors connexion. Captures issues des écrans de Resido avec des données entièrement fictives. Cliquez sur une capture pour l’agrandir. Les droits et les libellés de votre poste peuvent varier. Version documentaire : 19 décembre 2026.</p>
+
+<!-- ══════════════ PAR QUOI COMMENCER ══════════════ -->
+{{CHAPITRES}}
+
+</div>
+</main>
+</div>
+
+<dialog id="captureZoom" class="capture-zoom" aria-label="Capture agrandie">
+  <div class="dialog-tools">
+    <button id="zoom-size" type="button" aria-pressed="false" aria-controls="captureZoomImage">Taille réelle</button>
+    <button id="zoom-close" type="button" autofocus>Fermer</button>
+  </div>
+  <img id="captureZoomImage" alt="Capture agrandie">
+</dialog>
+
+<script>
+(function () {
+  var dialog = document.getElementById('captureZoom');
+  var large = document.getElementById('captureZoomImage');
+  var size = document.getElementById('zoom-size');
+  var trigger = null;
+  document.querySelectorAll('.capture-link').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var image = button.querySelector('img');
+      trigger = button;
+      dialog.classList.toggle('actual', false);
+      size.setAttribute('aria-pressed', 'false');
+      large.src = image.currentSrc || image.src;
+      large.alt = image.alt;
+      dialog.showModal();
+      document.body.classList.toggle('capture-zoom-open', true);
+    });
+  });
+  document.getElementById('zoom-close').addEventListener('click', function () { dialog.close(); });
+  size.addEventListener('click', function () {
+    var actual = !dialog.classList.contains('actual');
+    dialog.classList.toggle('actual', actual);
+    size.setAttribute('aria-pressed', String(actual));
+  });
+  dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('cancel', function (event) { event.preventDefault(); dialog.close(); });
+  dialog.addEventListener('close', function () {
+    document.body.classList.toggle('capture-zoom-open', false);
+    large.removeAttribute('src');
+    if (trigger) trigger.focus();
+    trigger = null;
+  });
+})();
+(function () {
+  var theme = document.getElementById('docTheme');
+  function applyTheme(value) {
+    document.documentElement.dataset.theme = value;
+    theme.setAttribute('aria-checked', value === 'dark' ? 'true' : 'false');
+    document.getElementById('docThemeState').textContent = value === 'dark'
+      ? 'Documentation et captures sombres' : 'Documentation et captures claires';
+  }
+  applyTheme(document.documentElement.dataset.theme);
+  theme.addEventListener('click', function () {
+    var value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(value);
+    try { localStorage.setItem('resido-doc-theme', value); } catch (e) {}
+  });
+  var search = document.getElementById('docSearch');
+  var sections = Array.from(document.querySelectorAll('.chapter'));
+  function normalize(s) { return s.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function filter() {
+    var terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    var count = 0;
+    sections.forEach(function (section) {
+      var text = normalize(section.textContent);
+      section.hidden = !terms.every(function (term) { return text.includes(term); });
+      if (!section.hidden) count++;
+      var item = document.querySelector('[data-chapter="' + section.id + '"]');
+      if (item) item.hidden = section.hidden;
+    });
+    document.getElementById('searchCount').textContent = terms.length ? count + ' chapitre(s) trouvé(s)' : '';
+    window.dispatchEvent(new Event('resize'));
+  }
+  search.addEventListener('input', filter);
+  document.getElementById('clearSearch').addEventListener('click', function () { search.value = ''; filter(); search.focus(); });
+  window.addEventListener('hashchange', function () {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target && target.closest('.chapter') && target.closest('.chapter').hidden) {
+      search.value = ''; filter(); target.scrollIntoView();
+    }
+  });
+})();
+(function () {
+  var btn  = document.getElementById('railToggle');
+  var body = document.body;
+  var KEY  = 'resido-guide-rail';
+  var label = btn.querySelector('.sr');
+
+  function apply(collapsed) {
+    body.classList.toggle('rail-collapsed', collapsed);
+    btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    var text = collapsed ? 'Déployer le sommaire' : 'Réduire le sommaire';
+    label.textContent = text;
+    btn.title = text;
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved === '1');
+
+  btn.addEventListener('click', function () {
+    var next = !body.classList.contains('rail-collapsed');
+    apply(next);
+    try { localStorage.setItem(KEY, next ? '1' : '0'); } catch (e) {}
+  });
+})();
+
+/* ── Synchronisation du sommaire avec le chapitre lu ──────────────── */
+(function () {
+  var nav      = document.getElementById('railNav');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.chapter[id]'));
+  var links    = {};
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#railNav a[href^="#"]'),
+    function (a) { links[a.getAttribute('href').slice(1)] = a; }
+  );
+  if (!sections.length) return;
+
+  var items = {};
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#railNav .item[data-chapter]'),
+    function (el) { items[el.getAttribute('data-chapter')] = el; }
+  );
+  var subLinks = {};
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#railNav .sub a[href^="#"]'),
+    function (a) { subLinks[a.getAttribute('href').slice(1)] = a; }
+  );
+  var subsByChapter = {};
+  sections.forEach(function (s) {
+    subsByChapter[s.id] = Array.prototype.slice.call(s.querySelectorAll('h3[id]'));
+  });
+
+  var currentId = null;
+  var currentSubId = null;
+
+  function keepVisible(link) {
+    if (document.body.classList.contains('rail-collapsed')) return;
+    if (nav.scrollHeight <= nav.clientHeight) return;
+    var r = nav.getBoundingClientRect();
+    var l = link.getBoundingClientRect();
+    if (l.top < r.top + 8) nav.scrollTop -= (r.top + 8 - l.top);
+    else if (l.bottom > r.bottom - 8) nav.scrollTop += (l.bottom - r.bottom + 8);
+  }
+
+  function activate(id) {
+    if (id === currentId) return;
+    if (currentId) {
+      if (links[currentId]) {
+        links[currentId].classList.remove('is-current');
+        links[currentId].removeAttribute('aria-current');
+      }
+      if (items[currentId]) items[currentId].classList.remove('is-open');
+    }
+    currentId = id;
+    if (id) {
+      /* Le sous-menu du chapitre lu s'ouvre ; les autres restent repliés. */
+      if (items[id]) items[id].classList.add('is-open');
+      if (links[id]) {
+        links[id].classList.add('is-current');
+        links[id].setAttribute('aria-current', 'true');
+        keepVisible(links[id]);
+      }
+    }
+  }
+
+  function activateSub(id) {
+    if (id === currentSubId) return;
+    if (currentSubId && subLinks[currentSubId]) {
+      subLinks[currentSubId].classList.remove('is-here');
+      subLinks[currentSubId].removeAttribute('aria-current');
+    }
+    currentSubId = id;
+    if (id && subLinks[id]) {
+      subLinks[id].classList.add('is-here');
+      subLinks[id].setAttribute('aria-current', 'location');
+      keepVisible(subLinks[id]);
+    }
+  }
+
+  function measure() {
+    /* Ligne de lecture au premier tiers de la fenêtre : le chapitre actif est
+       le dernier dont le titre est passé au-dessus d'elle. */
+    var line = window.innerHeight * 0.3;
+    var found = null;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].hidden) continue;
+      if (sections[i].getBoundingClientRect().top <= line) found = sections[i].id;
+      else break;
+    }
+    /* Arrivé en bas de page, le dernier chapitre l'emporte même s'il est court. */
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      var visible = sections.filter(function (section) { return !section.hidden; });
+      found = visible.length ? visible[visible.length - 1].id : null;
+    }
+    activate(found);
+
+    /* Même règle un cran plus bas : la dernière sous-section franchie. */
+    var sub = null;
+    var list = found ? subsByChapter[found] : null;
+    if (list) {
+      for (var j = 0; j < list.length; j++) {
+        if (list[j].getBoundingClientRect().top <= line) sub = list[j].id;
+        else break;
+      }
+    }
+    activateSub(sub);
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { measure(); ticking = false; });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  measure();
+})();
+</script>
+</body>
+</html>
